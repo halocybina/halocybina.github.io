@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Studio Ruchu i Fizjoterapii — Trening i Rehabilitacja | Poznań</title>
+<style>
+  :root {
+    --bg: #f8fafc;
+    --surface: #ffffff;
+    --border: #e2e8f0;
+    --navy: #0f2942;
+    --text: #1e293b;
+    --muted: #64748b;
+    --green: #0d9488;
+    --green-soft: #ccfbf1;
+  }
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0; padding: 0;
+    background: var(--bg); color: var(--text);
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, "DejaVu Sans", sans-serif;
+    line-height: 1.55;
+  }
+  a { color: inherit; text-decoration: none; }
+  .wrap { max-width: 1060px; margin: 0 auto; padding: 0 18px; }
+  nav {
+    display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px;
+    padding: 18px 0; border-bottom: 1px solid var(--border);
+  }
+  .logo { display: flex; align-items: center; gap: 9px; font-weight: 800; color: var(--navy); font-size: 1.08rem; }
+  .nav-links { display: flex; flex-wrap: wrap; align-items: center; gap: 18px; font-size: 0.9rem; color: var(--muted); }
+  .nav-links a:hover { color: var(--navy); }
+  .btn {
+    display: inline-flex; align-items: center; gap: 7px;
+    background: var(--green); color: #fff; font-weight: 700; font-size: 0.93rem;
+    padding: 12px 20px; border-radius: 10px; border: none; cursor: pointer; transition: 0.15s;
+  }
+  .btn:hover { background: #0f766e; }
+  .btn-navy { background: var(--navy); color: #fff; }
+  .btn-navy:hover { background: #1e3a5f; }
+  .hero {
+    padding: 58px 0 46px; display: grid; grid-template-columns: 1.2fr 0.8fr; gap: 28px; align-items: center;
+  }
+  @media (max-width: 820px) { .hero { grid-template-columns: 1fr; padding-top: 34px; } }
+  .pill {
+    display: inline-block; background: var(--green-soft); color: #115e59;
+    font-size: 0.78rem; font-weight: 700; padding: 5px 12px; border-radius: 999px; margin-bottom: 12px;
+  }
+  h1 { font-size: clamp(1.9rem, 4.4vw, 2.9rem); line-height: 1.12; color: var(--navy); margin: 0 0 14px; letter-spacing: -0.02em; }
+  .hero p { color: var(--muted); font-size: 1.02rem; margin: 0 0 24px; }
+  .hero-panel {
+    background: var(--navy); color: #f8fafc; border-radius: 16px; padding: 24px;
+    box-shadow: 0 12px 30px rgba(15,41,66,0.14);
+  }
+  .hero-panel h3 { margin: 0 0 14px; font-size: 1.08rem; }
+  .step { display: flex; gap: 12px; margin-bottom: 12px; font-size: 0.9rem; color: #e2e8f0; }
+  .step-num {
+    width: 24px; height: 24px; border-radius: 50%; background: var(--green);
+    color: #fff; font-weight: 800; font-size: 0.78rem; display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+  }
+  section { padding: 44px 0; border-top: 1px solid var(--border); }
+  .sec-head { text-align: center; margin-bottom: 26px; }
+  .sec-head h2 { margin: 0 0 6px; color: var(--navy); font-size: 1.75rem; }
+  .sec-head p { margin: 0; color: var(--muted); }
+  .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+  @media (max-width: 820px) { .grid-3 { grid-template-columns: 1fr; } }
+  .pkg {
+    background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 22px;
+    display: flex; flex-direction: column; justify-content: space-between;
+  }
+  .pkg.featured { border: 2px solid var(--green); box-shadow: 0 10px 24px rgba(13,148,136,0.1); }
+  .pkg h3 { margin: 0 0 6px; color: var(--navy); font-size: 1.12rem; }
+  .pkg .p-val { font-size: 1.75rem; font-weight: 900; color: var(--green); margin: 4px 0 12px; }
+  .pkg ul { padding-left: 18px; margin: 0 0 18px; font-size: 0.88rem; color: var(--text); }
+  .pkg li { margin-bottom: 6px; }
+  .quote {
+    background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 18px;
+    font-size: 0.9rem;
+  }
+  .quote p { margin: 0 0 10px; color: var(--text); font-style: italic; }
+  .quote strong { color: var(--navy); font-size: 0.86rem; }
+  .contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+  @media (max-width: 780px) { .contact-grid { grid-template-columns: 1fr; } }
+  .card { background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 22px; }
+  label { display: block; font-size: 0.85rem; font-weight: 600; margin-bottom: 4px; color: var(--navy); }
+  input, textarea {
+    width: 100%; padding: 10px 12px; border: 1px solid #cbd5e1; border-radius: 8px;
+    font-family: inherit; font-size: 0.92rem; margin-bottom: 12px;
+  }
+  footer { border-top: 1px solid var(--border); padding: 24px 0; text-align: center; color: var(--muted); font-size: 0.84rem; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <nav>
+    <div class="logo">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#0d9488" stroke-width="2.4"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>
+      <span>Studio Ruchu i Fizjoterapii</span>
+    </div>
+    <div class="nav-links">
+      <a href="#pakiety">Pakiety</a>
+      <a href="#opinie">Opinie</a>
+      <a href="#kontakt">Kontakt</a>
+      <a href="tel:+48500300400" class="btn" style="padding:8px 14px; font-size:0.86rem;">500 300 400</a>
+    </div>
+  </nav>
+
+  <header class="hero">
+    <div>
+      <span class="pill">Fizjoterapia i trening personalny • Poznań</span>
+      <h1>Wróć do ruchu bez bólu pleców i kontuzji</h1>
+      <p>Indywidualna diagnostyka funkcjonalna, terapia manualna i plan treningowy dopasowany do Twojego grafiku — niezależnie od tego, czy wracasz po urazie, czy zaczynasz od zera.</p>
+      <div style="display:flex; flex-wrap:wrap; gap:10px;">
+        <a href="#kontakt" class="btn">Umów pierwszą konsultację</a>
+        <a href="#pakiety" class="btn btn-navy">Zobacz pakiety</a>
+      </div>
+    </div>
+    <div class="hero-panel">
+      <h3>Jak wygląda pierwsza wizyta (60 min)</h3>
+      <div class="step"><span class="step-num">1</span><div><strong>Wywiad i testy ruchu</strong> — sprawdzamy źródło bólu i ograniczenia stawów.</div></div>
+      <div class="step"><span class="step-num">2</span><div><strong>Terapia lub trening wprowadzający</strong> — konkretne działanie już pierwszego dnia.</div></div>
+      <div class="step"><span class="step-num">3</span><div><strong>Prosty plan do domu</strong> — 10 minut dziennie bez specjalistycznego sprzętu.</div></div>
+    </div>
+  </header>
+
+  <section id="pakiety">
+    <div class="sec-head">
+      <h2>Pakiety współpracy</h2>
+      <p>Przejrzyste zasady bez długich umów wiążących.</p>
+    </div>
+    <div class="grid-3">
+      <div class="pkg">
+        <div>
+          <h3>Konsultacja + Terapia</h3>
+          <div class="p-val">180 zł</div>
+          <ul>
+            <li>Jednorazowa wizyta 60 minut</li>
+            <li>Szczegółowa ocena postawy i ruchu</li>
+            <li>Terapia manualna / dobór ćwiczeń</li>
+            <li>Zalecenia PDF po wizycie</li>
+          </ul>
+        </div>
+        <a href="#kontakt" class="btn btn-navy" style="justify-content:center;">Wybieram wizytę</a>
+      </div>
+      <div class="pkg featured">
+        <div>
+          <h3>Pakiet Aktywny (8 spotkań)</h3>
+          <div class="p-val">1 280 zł</div>
+          <ul>
+            <li>8 treningów personalnych 1:1 (160 zł/h)</li>
+            <li>Plan siłowy lub rehabilitacyjny na 4–6 tygodni</li>
+            <li>Korekta techniki i stały kontakt online</li>
+            <li>Kontrola postępów co 2 tygodnie</li>
+          </ul>
+        </div>
+        <a href="#kontakt" class="btn" style="justify-content:center;">Najczęściej wybierany</a>
+      </div>
+      <div class="pkg">
+        <div>
+          <h3>Prowadzenie Online</h3>
+          <div class="p-val">350 zł / mies.</div>
+          <ul>
+            <li>Plan treningowy pod siłownię lub dom</li>
+            <li>Cotygodniowy raport i korekta wideo</li>
+            <li>Proste wytyczne regeneracji i snu</li>
+            <li>Szybkie wsparcie na WhatsApp / mail</li>
+          </ul>
+        </div>
+        <a href="#kontakt" class="btn btn-navy" style="justify-content:center;">Zapytaj o termin</a>
+      </div>
+    </div>
+  </section>
+
+  <section id="opinie">
+    <div class="sec-head">
+      <h2>Opinie podopiecznych</h2>
+    </div>
+    <div class="grid-3">
+      <div class="quote">
+        <p>„Po 3 miesiącach pracy z bólem odcinka lędźwiowego wreszcie wracam do biegania bez tabletek. Wszystko spokojnie wytłumaczone.”</p>
+        <strong>Katarzyna M. — biegaczka amatorka</strong>
+      </div>
+      <div class="quote">
+        <p>„Konkretny plan pod 3 dni w tygodniu i praca biurowa. Po 8 tygodniach bark przestał boleć i poprawiła się siła.”</p>
+        <strong>Tomasz K. — programista</strong>
+      </div>
+      <div class="quote">
+        <p>„Najlepsze miejsce na powrót po rekonstrukcji kolana. Zero schematów z internetu, pełne skupienie na pacjencie.”</p>
+        <strong>Łukasz W. — powrót do sportu</strong>
+      </div>
+    </div>
+  </section>
+
+  <section id="kontakt">
+    <div class="sec-head">
+      <h2>Umów termin lub zadaj pytanie</h2>
+      <p>ul. Dąbrowskiego 95, 60-574 Poznań • Pon–Pt 7:00–20:00</p>
+    </div>
+    <div class="contact-grid">
+      <div class="card">
+        <h3 style="margin-top:0; color:var(--navy);">Bezpośredni kontakt</h3>
+        <p><strong>Studio Ruchu i Fizjoterapii</strong></p>
+        <p>Telefon: <a href="tel:+48500300400" style="color:var(--green); font-weight:700;">500 300 400</a></p>
+        <p>E-mail: <a href="mailto:kontakt@studioruchu-demo.pl" style="color:var(--green);">kontakt@studioruchu-demo.pl</a></p>
+        <p style="color:var(--muted); font-size:0.88rem;">Jeśli prowadzę trening i nie odbieram, zawsze oddzwaniam tego samego dnia.</p>
+      </div>
+      <div class="card">
+        <form id="contact-form">
+          <label for="f-name">Imię i nazwisko</label>
+          <input id="f-name" type="text" required placeholder="Jan Kowalski">
+          <label for="f-phone">Telefon lub e-mail</label>
+          <input id="f-phone" type="text" required placeholder="500 000 000">
+          <label for="f-msg">W czym mogę pomóc?</label>
+          <textarea id="f-msg" rows="3" placeholder="Ból pleców / trening personalny / powrót po kontuzji"></textarea>
+          <button type="submit" class="btn" style="width:100%; justify-content:center;">Wyślij wiadomość</button>
+          <p id="form-info" style="font-size:0.84rem; color:var(--green); margin:8px 0 0; display:none;">W wersji produkcyjnej formularz wysyła zgłoszenie prosto na e-mail właściciela studia (np. Formspree — 0 zł).</p>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    © <span id="yr">2027</span> Studio Ruchu i Fizjoterapii • Poznań • Podgląd realizacyjny strony wizytówki (demo).
+  </footer>
+</div>
+<script>
+  document.getElementById("yr").textContent = new Date().getFullYear();
+  document.getElementById("contact-form").addEventListener("submit", function (e) {
+    e.preventDefault();
+    document.getElementById("form-info").style.display = "block";
+  });
+</script>
+</body>
+</html>

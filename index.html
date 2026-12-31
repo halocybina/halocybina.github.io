@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#0F172A">
+<title>Maksymilian Strażyński — Strony WWW, skrypty Python i narzędzia IT</title>
+<meta name="description" content="Tworzę szybkie strony internetowe dla firm (0 zł/mies. za hosting), proste skrypty w Pythonie oraz praktyczne narzędzia i materiały pod egzaminy INF.02 i INF.03.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Instrument+Sans:wght@400;500;600&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --navy: #0F172A;
+    --navy-2: #0B1222;
+    --navy-3: #16203A;
+    --sky: #38BDF8;
+    --ink: #E8EDF5;
+    --mute: #8FA0B8;
+    --line: rgba(148,163,184,0.2);
+    --f-display: "Bricolage Grotesque", "Segoe UI", system-ui, sans-serif;
+    --f-body: "Instrument Sans", "Segoe UI", system-ui, sans-serif;
+    --f-mono: "JetBrains Mono", ui-monospace, "DejaVu Sans Mono", monospace;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0; background: var(--navy); color: var(--ink);
+    font-family: var(--f-body); font-size: 17px; line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+  body::before {
+    content: ""; position: fixed; inset: 0; pointer-events: none; z-index: 0; opacity: 0.025;
+    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 1 0'/></filter><rect width='160' height='160' filter='url(%23n)'/></svg>");
+  }
+  a { color: inherit; text-decoration: none; }
+  :focus-visible { outline: 2px solid var(--sky); outline-offset: 3px; }
+  .wrap { position: relative; z-index: 1; max-width: 1140px; margin: 0 auto; padding: 0 24px; }
+
+  /* Przyciski */
+  .btn, .btn-ghost {
+    display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+    font-family: var(--f-body); font-weight: 600; font-size: 0.96rem; line-height: 1.3;
+    padding: 13px 22px; border-radius: 6px; border: 1.5px solid var(--sky);
+    transition: transform .15s ease, box-shadow .15s ease, background .15s ease, color .15s ease;
+    cursor: pointer; white-space: nowrap;
+  }
+  .btn { background: var(--sky); color: var(--navy); }
+  .btn:hover { transform: translate(-3px,-3px); box-shadow: 3px 3px 0 #fff; }
+  .btn-ghost { background: transparent; color: var(--ink); border-color: var(--line); }
+  .btn-ghost:hover { border-color: var(--sky); color: var(--sky); transform: translate(-3px,-3px); box-shadow: 3px 3px 0 var(--sky); }
+
+  /* Nawigacja */
+  nav { display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 22px 0; }
+  .brand { display: flex; align-items: center; gap: 10px; font-family: var(--f-display); font-weight: 800; font-size: 1.12rem; letter-spacing: -0.02em; white-space: nowrap; }
+  .mark { width: 17px; height: 17px; background: var(--sky); border-radius: 3px 3px 3px 9px; flex-shrink: 0; }
+  .nav-links { display: flex; align-items: center; gap: 26px; font-size: 0.93rem; color: var(--mute); }
+  .nav-links a:not(.btn) { position: relative; padding: 4px 0; }
+  .nav-links a:not(.btn):hover { color: var(--ink); }
+  .nav-links a:not(.btn)::after { content: ""; position: absolute; left: 0; bottom: 0; height: 2px; width: 0; background: var(--sky); transition: width .2s; }
+  .nav-links a:not(.btn):hover::after { width: 100%; }
+  .nav-links .btn { padding: 9px 16px; font-size: 0.88rem; }
+  @media (max-width: 760px) { .nav-links a:not(.btn) { display: none; } .brand { font-size: 0.98rem; } .nav-links .btn { padding: 8px 13px; font-size: 0.84rem; } }
+  @media (max-width: 440px) { .wrap { padding: 0 16px; } .brand { font-size: 0.9rem; gap: 7px; } }
+
+  /* Hero */
+  .hero { display: grid; grid-template-columns: 1.14fr 0.86fr; gap: 58px; align-items: center; padding: 54px 0 82px; }
+  @media (max-width: 960px) { .hero { grid-template-columns: 1fr; gap: 44px; padding: 28px 0 64px; } }
+  .eyebrow { font-family: var(--f-mono); font-size: 0.76rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--sky); }
+  h1 {
+    font-family: var(--f-display); font-weight: 800; letter-spacing: -0.035em; line-height: 1.03;
+    font-size: clamp(2.35rem, 5.1vw, 3.95rem); margin: 18px 0 22px;
+  }
+  h1 .hl { color: var(--sky); background: linear-gradient(var(--sky), var(--sky)) 0 96% / 100% 0.07em no-repeat; }
+  .lead { font-size: 1.1rem; color: #C3CEDF; max-width: 560px; margin: 0 0 32px; }
+  .cta-row { display: flex; flex-wrap: wrap; gap: 14px; }
+
+  /* Prawy panel: Katalog projektów */
+  .dir-wrap { padding: 0 12px 12px 0; }
+  .directory {
+    background: var(--navy-2); border: 1.5px solid var(--sky); border-radius: 10px;
+    box-shadow: 12px 12px 0 var(--sky); overflow: hidden;
+  }
+  @media (max-width: 560px) { .dir-wrap { padding-right: 8px; } .directory { box-shadow: 8px 8px 0 var(--sky); } }
+  .dir-head {
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 13px 18px; background: var(--navy-3); border-bottom: 1px solid var(--line);
+    font-family: var(--f-mono); font-size: 0.74rem; letter-spacing: 0.06em; text-transform: uppercase; color: var(--mute);
+  }
+  .dir-head b { color: var(--sky); font-weight: 500; }
+  .dir-list { list-style: none; margin: 0; padding: 0; }
+  .dir-list li + li { border-top: 1px solid var(--line); }
+  .dir-item {
+    display: grid; grid-template-columns: 34px 1fr 22px; gap: 12px; align-items: center;
+    padding: 16px 18px; transition: background .15s ease, padding-left .15s ease;
+  }
+  .dir-item:hover { background: rgba(56,189,248,0.08); padding-left: 22px; }
+  .dir-no { font-family: var(--f-mono); font-size: 0.78rem; color: var(--sky); }
+  .dir-item strong { display: block; font-family: var(--f-display); font-size: 1.05rem; letter-spacing: -0.015em; color: var(--ink); }
+  .dir-item small { display: block; font-size: 0.84rem; color: var(--mute); margin-top: 2px; }
+  .dir-arrow { font-family: var(--f-mono); color: var(--mute); font-size: 1rem; text-align: right; transition: color .15s, transform .15s; }
+  .dir-item:hover .dir-arrow { color: var(--sky); transform: translateX(3px); }
+  .dir-foot {
+    display: flex; justify-content: space-between; align-items: center; gap: 10px;
+    padding: 12px 18px; border-top: 1px solid var(--line); background: var(--navy);
+    font-family: var(--f-mono); font-size: 0.76rem; color: var(--mute);
+  }
+  .dir-foot a { color: var(--sky); }
+  .dir-foot a:hover { text-decoration: underline; }
+
+  /* Sekcje */
+  section { position: relative; z-index: 1; padding: 86px 0; border-top: 1px solid var(--line); }
+  @media (max-width: 900px) { section { padding: 64px 0; } }
+  .split { display: grid; grid-template-columns: 0.78fr 1.22fr; gap: 64px; }
+  @media (max-width: 900px) { .split { grid-template-columns: 1fr; gap: 32px; } }
+  .sec-head h2 {
+    font-family: var(--f-display); font-weight: 800; letter-spacing: -0.03em; line-height: 1.06;
+    font-size: clamp(1.95rem, 4vw, 2.95rem); margin: 14px 0 14px;
+  }
+  .sec-head p { margin: 0; color: var(--mute); max-width: 440px; }
+  .sticky { position: sticky; top: 28px; align-self: start; }
+  @media (max-width: 900px) { .sticky { position: static; } }
+
+  /* O mnie — tekst + siatka 2x2 na cienkich liniach */
+  .about-text p { margin: 0 0 18px; font-size: 1.08rem; color: #C7D2E2; max-width: 660px; }
+  .facts {
+    display: grid; grid-template-columns: repeat(2, 1fr); margin-top: 32px;
+    border-top: 1px solid var(--line); border-left: 1px solid var(--line);
+  }
+  @media (max-width: 600px) { .facts { grid-template-columns: 1fr; } }
+  .fact { padding: 20px 22px; border-right: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+  .fact span { display: block; font-family: var(--f-mono); font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.06em; color: var(--sky); margin-bottom: 6px; }
+  .fact strong { display: block; font-family: var(--f-display); font-weight: 700; font-size: 1.02rem; letter-spacing: -0.01em; color: var(--ink); line-height: 1.35; }
+
+  /* Oferta — 3 szerokie wiersze redakcyjne */
+  .offer-head { max-width: 680px; margin-bottom: 42px; }
+  .rows { border-top: 1px solid var(--line); }
+  .row {
+    display: grid; grid-template-columns: 88px 1.35fr 0.95fr; gap: 32px; align-items: start;
+    padding: 38px 0; border-bottom: 1px solid var(--line);
+  }
+  @media (max-width: 900px) { .row { grid-template-columns: 1fr; gap: 18px; padding: 30px 0; } }
+  .r-no {
+    font-family: var(--f-display); font-weight: 800; font-size: 3.1rem; line-height: 0.95;
+    color: transparent; -webkit-text-stroke: 1.5px var(--sky); letter-spacing: -0.03em;
+  }
+  .r-tag { display: inline-block; font-family: var(--f-mono); font-size: 0.74rem; letter-spacing: 0.06em; text-transform: uppercase; color: var(--sky); margin-bottom: 8px; }
+  .row h3 { font-family: var(--f-display); font-size: 1.55rem; letter-spacing: -0.02em; margin: 0 0 10px; line-height: 1.15; }
+  .row p { margin: 0; color: #B8C4D8; font-size: 0.98rem; max-width: 560px; }
+  .r-actions { display: flex; flex-direction: column; gap: 12px; align-items: flex-start; padding-top: 6px; }
+  .r-links { display: flex; flex-wrap: wrap; gap: 8px 16px; font-family: var(--f-mono); font-size: 0.79rem; color: var(--mute); }
+  .r-links a { border-bottom: 1px solid rgba(148,163,184,0.35); padding-bottom: 1px; }
+  .r-links a:hover { color: var(--sky); border-bottom-color: var(--sky); }
+
+  /* Pas kontaktu */
+  .contact { background: var(--sky); color: var(--navy); padding: 72px 0; position: relative; z-index: 1; }
+  .contact .wrap { display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 52px; align-items: center; }
+  @media (max-width: 900px) { .contact .wrap { grid-template-columns: 1fr; gap: 28px; } }
+  .contact h2 { font-family: var(--f-display); font-weight: 800; letter-spacing: -0.035em; line-height: 1.03; font-size: clamp(2.1rem, 4.6vw, 3.35rem); margin: 0 0 14px; }
+  .contact p { margin: 0; font-size: 1.05rem; color: #0B2540; max-width: 520px; }
+  .contact .btn { background: var(--navy); color: var(--sky); border-color: var(--navy); font-size: 1rem; padding: 15px 22px; width: 100%; word-break: break-all; white-space: normal; }
+  .contact .btn:hover { box-shadow: 4px 4px 0 var(--navy); transform: translate(-3px,-3px); }
+  .c-links { display: flex; flex-wrap: wrap; gap: 10px 22px; margin-top: 16px; font-family: var(--f-mono); font-size: 0.82rem; color: #0B2540; }
+  .c-links a { text-decoration: underline; font-weight: 500; }
+
+  footer { position: relative; z-index: 1; padding: 28px 0; color: var(--mute); font-size: 0.83rem; font-family: var(--f-mono); }
+  .ft-row { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; }
+  footer a:hover { color: var(--sky); }
+
+  /* Delikatne wejście sekcji */
+  .js .rv { opacity: 0; transform: translateY(18px); transition: opacity .6s ease, transform .6s ease; }
+  .js .rv.in { opacity: 1; transform: none; }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    .js .rv { opacity: 1; transform: none; transition: none; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <nav>
+    <a href="./" class="brand"><span class="mark"></span><span>Maksymilian Strażyński</span></a>
+    <div class="nav-links">
+      <a href="#o-mnie">O mnie</a>
+      <a href="#oferta">Co robię</a>
+      <a href="strony/">Strony WWW</a>
+      <a href="#kontakt" class="btn">Kontakt</a>
+    </div>
+  </nav>
+
+  <header class="hero">
+    <div>
+      <span class="eyebrow">Poznań, PL  •  Strony WWW / Python / Materiały IT</span>
+      <h1>Cześć, jestem Maksymilian. Tworzę szybkie strony i&nbsp;narzędzia <span class="hl">dla&nbsp;sieci i&nbsp;IT.</span></h1>
+      <p class="lead">Buduję lekkie strony internetowe dla firm bez miesięcznych opłat za serwer, proste skrypty w Pythonie oraz praktyczne narzędzia pod egzaminy zawodowe INF.02 i INF.03.</p>
+      <div class="cta-row">
+        <a href="#oferta" class="btn">Zobacz czym się zajmuję</a>
+        <a href="#kontakt" class="btn-ghost">Napisz wiadomość</a>
+      </div>
+    </div>
+
+    <aside class="dir-wrap" aria-label="Katalog projektów">
+      <div class="directory">
+        <div class="dir-head"><span><b>▸</b> Katalog projektów</span><span>4 pozycje</span></div>
+        <ul class="dir-list">
+          <li>
+            <a href="strony/" class="dir-item">
+              <span class="dir-no">01</span>
+              <span><strong>Strony WWW i automatyzacje</strong><small>Oferta, cennik i 3 żywe dema branżowe</small></span>
+              <span class="dir-arrow">→</span>
+            </a>
+          </li>
+          <li>
+            <a href="narzedzia/" class="dir-item">
+              <span class="dir-no">02</span>
+              <span><strong>Kalkulator CIDR/VLSM + Quiz</strong><small>Darmowe narzędzie online bez reklam</small></span>
+              <span class="dir-arrow">→</span>
+            </a>
+          </li>
+          <li>
+            <a href="inf02/" class="dir-item">
+              <span class="dir-no">03</span>
+              <span><strong>Pakiet Ratunkowy INF.02</strong><small>Sieci, Linux, Windows Server, Cisco IOS</small></span>
+              <span class="dir-arrow">→</span>
+            </a>
+          </li>
+          <li>
+            <a href="inf03/" class="dir-item">
+              <span class="dir-no">04</span>
+              <span><strong>Pakiet Ratunkowy INF.03</strong><small>SQL, PHP/MySQLi, HTML5/CSS3, JS</small></span>
+              <span class="dir-arrow">→</span>
+            </a>
+          </li>
+        </ul>
+        <div class="dir-foot">
+          <span>Sklep z materiałami:</span>
+          <a href="https://www.naffy.io/egzamin-it" target="_blank" rel="noopener">naffy.io/egzamin-it ↗</a>
+        </div>
+      </div>
+    </aside>
+  </header>
+</div>
+
+<section id="o-mnie">
+  <div class="wrap">
+    <div class="split">
+      <div class="sec-head sticky rv">
+        <span class="eyebrow">/01 O mnie</span>
+        <h2>Proste rzeczy, które po prostu działają</h2>
+        <p>Bez agencji, bez pośredników i bez zbędnych spotkań.</p>
+      </div>
+      <div class="about-text rv">
+        <p>Zajmuję się tworzeniem lekkich stron statycznych dla lokalnych firm, małymi skryptami automatyzującymi powtarzalną robotę (Python, CSV/PDF, boty Discord i Telegram) oraz praktycznymi materiałami do egzaminów technika informatyka.</p>
+        <p>Nie udaję wielkiego software house'u. Piszesz wprost do osoby, która sama projektuje i wrzuca gotowy kod. Zamiast ciężkiego WordPressa i rachunków za serwer dostajesz szybki plik, który ładuje się od razu na telefonie i nie wymaga pilnowania aktualizacji wtyczek.</p>
+        <div class="facts">
+          <div class="fact"><span>Skąd działam</span><strong>Poznań / zdalnie w całej Polsce</strong></div>
+          <div class="fact"><span>Technologie</span><strong>HTML5, CSS3, JavaScript, PHP/SQL, Python, Linux</strong></div>
+          <div class="fact"><span>Rozliczenie</span><strong>Faktura VAT (Useme) lub BLIK (naffy)</strong></div>
+          <div class="fact"><span>Zasada pracy</span><strong>Najpierw działający podgląd albo konkret, potem decyzja</strong></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="oferta">
+  <div class="wrap">
+    <div class="offer-head sec-head rv">
+      <span class="eyebrow">/02 Co oferuję i tworzę</span>
+      <h2>Trzy obszary, którymi się teraz zajmuję</h2>
+      <p>Każdy ma osobną podstronę, żeby nie mieszać oferty dla firm z narzędziami do egzaminów.</p>
+    </div>
+
+    <div class="rows rv">
+      <article class="row">
+        <div class="r-no">01</div>
+        <div>
+          <span class="r-tag">Usługi • od 390 zł</span>
+          <h3>Strony WWW dla firm i automatyzacje</h3>
+          <p>Responsywne strony wizytówki (490–890 zł, hosting 0 zł/mies., podgląd projektu w 24h) oraz lekkie skrypty Python do porządkowania PDF/CSV i boty Discord lub Telegram.</p>
+        </div>
+        <div class="r-actions">
+          <a href="strony/" class="btn">Oferta, cennik i przykłady →</a>
+          <div class="r-links">
+            <a href="demos/warsztat.html">Demo: warsztat</a>
+            <a href="demos/barber.html">Demo: barber</a>
+            <a href="demos/trener.html">Demo: trener</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="row">
+        <div class="r-no">02</div>
+        <div>
+          <span class="r-tag">Narzędzie online • 0 zł</span>
+          <h3>Darmowe narzędzia pod egzaminy INF.02 i INF.03</h3>
+          <p>Kalkulator podsieci IPv4/CIDR i VLSM krok po kroku, mini-test 10 najbardziej podchwytliwych pytań CKE oraz jednostronicowa ściąga portów TCP/UDP i standardów T568A/B. Zero reklam i bez logowania.</p>
+        </div>
+        <div class="r-actions">
+          <a href="narzedzia/" class="btn-ghost">Otwórz narzędzia →</a>
+        </div>
+      </article>
+
+      <article class="row">
+        <div class="r-no">03</div>
+        <div>
+          <span class="r-tag">Materiały cyfrowe • 19–29 zł</span>
+          <h3>Pakiety Ratunkowe INF.02, INF.03 i DUO</h3>
+          <p>14-stronicowe poradniki PDF (A4), interaktywne trenery po 50 pytań CKE działające offline w przeglądarce oraz gotowce kodu i konfiguracji CLI. Zestaw DUO łączy obie kwalifikacje za 29 zł.</p>
+        </div>
+        <div class="r-actions">
+          <div style="display:flex; flex-wrap:wrap; gap:10px;">
+            <a href="inf02/" class="btn-ghost">INF.02 →</a>
+            <a href="inf03/" class="btn-ghost">INF.03 →</a>
+          </div>
+          <div class="r-links">
+            <a href="https://www.naffy.io/egzamin-it" target="_blank" rel="noopener">Sklep naffy.io/egzamin-it ↗</a>
+          </div>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<div id="kontakt" class="contact">
+  <div class="wrap">
+    <div>
+      <h2>Masz zlecenie albo pytanie?</h2>
+      <p>Napisz w dwóch zdaniach czego potrzebujesz — strona, poprawki HTML/CSS, mały skrypt albo uwaga do kalkulatora. Odpowiadam konkretnie i bez lania wody.</p>
+    </div>
+    <div>
+      <a href="mailto:strazynskimaksymilian@gmail.com" class="btn">strazynskimaksymilian@gmail.com</a>
+      <div class="c-links">
+        <a href="https://github.com/halocybina" target="_blank" rel="noopener">GitHub (halocybina)</a>
+        <a href="https://www.naffy.io/egzamin-it" target="_blank" rel="noopener">Sklep (naffy.io/egzamin-it)</a>
+        <a href="https://useme.com/pl/" target="_blank" rel="noopener">Rozliczenie przez Useme</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="wrap">
+  <footer>
+    <div class="ft-row">
+      <span>© <span id="yr">2027</span> Maksymilian Strażyński</span>
+      <span><a href="strony/">Strony WWW</a> &nbsp;/&nbsp; <a href="narzedzia/">Narzędzia</a> &nbsp;/&nbsp; <a href="inf02/">INF.02</a> &nbsp;/&nbsp; <a href="inf03/">INF.03</a></span>
+    </div>
+  </footer>
+</div>
+
+<script>
+  document.getElementById("yr").textContent = new Date().getFullYear();
+  if ("IntersectionObserver" in window && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    document.documentElement.classList.add("js");
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } });
+    }, { threshold: 0.12 });
+    document.querySelectorAll(".rv").forEach(el => io.observe(el));
+  }
+</script>
+</body>
+</html>

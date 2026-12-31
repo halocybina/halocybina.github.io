@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>Koncepcja strony dla firmy usługowej (Prototyp)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #F7F7F5;
+    --surface: #FFFFFF;
+    --ink: #17191E;
+    --mute: #61656E;
+    --accent: #C25E1A;
+    --line: rgba(23,25,30,0.12);
+    --f-sans: "Manrope", system-ui, sans-serif;
+    --f-mono: "DM Mono", ui-monospace, monospace;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--f-sans); line-height: 1.55; }
+  a { color: inherit; text-decoration: none; }
+  .proto-bar { background: var(--ink); color: #F7F7F5; font-family: var(--f-mono); font-size: 0.72rem; text-align: center; padding: 7px 14px; }
+  .wrap { max-width: 1120px; margin: 0 auto; padding: 0 24px; }
+  nav { display: flex; justify-content: space-between; align-items: center; gap: 14px; padding: 20px 0; border-bottom: 1px solid var(--line); }
+  .brand { font-weight: 800; font-size: 1.15rem; letter-spacing: -0.02em; }
+  .brand span { color: var(--accent); }
+  .menu { display: flex; gap: 24px; font-size: 0.9rem; color: var(--mute); align-items: center; }
+  .menu a:hover { color: var(--ink); }
+  .btn { display: inline-flex; align-items: center; justify-content: center; background: var(--accent); color: #fff; font-weight: 700; font-size: 0.92rem; padding: 12px 20px; border-radius: 8px; border: 0; cursor: pointer; }
+  .btn:hover { background: var(--ink); }
+  .btn-out { display: inline-flex; align-items: center; justify-content: center; border: 1.5px solid var(--ink); color: var(--ink); font-weight: 700; font-size: 0.92rem; padding: 11px 18px; border-radius: 8px; background: transparent; cursor: pointer; }
+  .btn-out:hover { background: var(--ink); color: #fff; }
+  @media (max-width: 720px) { .menu a:not(.btn) { display: none; } .wrap { padding: 0 18px; } }
+
+  .hero { padding: 64px 0 60px; display: grid; grid-template-columns: 1.2fr 0.8fr; gap: 48px; align-items: center; border-bottom: 1px solid var(--line); }
+  @media (max-width: 860px) { .hero { grid-template-columns: 1fr; padding: 42px 0; gap: 28px; } }
+  .eyebrow { font-family: var(--f-mono); font-size: 0.76rem; letter-spacing: 0.06em; text-transform: uppercase; color: var(--accent); }
+  h1 { font-size: clamp(2.2rem, 4.8vw, 3.6rem); line-height: 1.06; letter-spacing: -0.03em; margin: 12px 0 16px; font-weight: 800; }
+  .hero p { color: var(--mute); font-size: 1.05rem; margin: 0 0 26px; max-width: 540px; }
+  .cta-row { display: flex; flex-wrap: wrap; gap: 12px; }
+  .hero-card { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 26px; }
+  .hero-card .kv { padding: 12px 0; border-bottom: 1px solid var(--line); display: flex; justify-content: space-between; font-size: 0.92rem; }
+  .hero-card .kv:last-child { border-bottom: 0; }
+  .hero-card .kv span { color: var(--mute); }
+
+  section { padding: 68px 0; border-bottom: 1px solid var(--line); }
+  h2 { font-size: clamp(1.75rem, 3.4vw, 2.4rem); letter-spacing: -0.025em; margin: 8px 0 8px; }
+  .sub { color: var(--mute); margin: 0 0 32px; max-width: 560px; }
+
+  .srv-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+  @media (max-width: 900px) { .srv-grid { grid-template-columns: repeat(2, 1fr); } }
+  @media (max-width: 520px) { .srv-grid { grid-template-columns: 1fr; } }
+  .srv { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 22px; }
+  .srv .no { font-family: var(--f-mono); font-size: 0.76rem; color: var(--accent); }
+  .srv h3 { font-size: 1.08rem; margin: 10px 0 6px; }
+  .srv p { margin: 0; font-size: 0.9rem; color: var(--mute); }
+
+  /* Filtrowalne realizacje */
+  .filters { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 24px; }
+  .f-btn { padding: 8px 16px; border-radius: 999px; border: 1px solid var(--line); background: var(--surface); color: var(--ink); font-weight: 600; font-size: 0.85rem; cursor: pointer; }
+  .f-btn.active { background: var(--ink); color: #fff; border-color: var(--ink); }
+  .proj-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+  @media (max-width: 820px) { .proj-grid { grid-template-columns: 1fr; } }
+  .proj {
+    background: var(--surface); border: 1px solid var(--line); border-radius: 10px; overflow: hidden;
+    cursor: pointer; text-align: left; padding: 0; transition: transform .16s, box-shadow .16s;
+  }
+  .proj:hover { transform: translateY(-3px); box-shadow: 0 12px 24px rgba(23,25,30,0.08); }
+  .p-img { height: 185px; padding: 18px; display: flex; align-items: flex-end; justify-content: space-between; color: #fff; font-weight: 700; }
+  .p-body { padding: 16px 18px; }
+  .p-body small { font-family: var(--f-mono); font-size: 0.72rem; color: var(--accent); text-transform: uppercase; }
+  .p-body strong { display: block; font-size: 1.04rem; margin-top: 4px; color: var(--ink); }
+
+  /* Modal */
+  .modal { position: fixed; inset: 0; background: rgba(23,25,30,0.72); display: none; align-items: center; justify-content: center; padding: 20px; z-index: 50; }
+  .modal.open { display: flex; }
+  .m-card { background: var(--surface); border-radius: 12px; max-width: 560px; width: 100%; overflow: hidden; }
+  .m-head { height: 180px; padding: 22px; color: #fff; display: flex; align-items: flex-end; justify-content: space-between; }
+  .m-body { padding: 24px; }
+  .m-body h3 { margin: 0 0 8px; font-size: 1.4rem; }
+  .m-body p { margin: 0 0 18px; color: var(--mute); }
+
+  /* Kontakt */
+  .contact-grid { display: grid; grid-template-columns: 0.9fr 1.1fr; gap: 40px; }
+  @media (max-width: 820px) { .contact-grid { grid-template-columns: 1fr; } }
+  form { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 26px; display: grid; gap: 12px; }
+  input, textarea { width: 100%; border: 1px solid var(--line); border-radius: 8px; padding: 12px 14px; font-family: var(--f-sans); font-size: 0.94rem; background: var(--bg); color: var(--ink); }
+  input:focus, textarea:focus { outline: 2px solid var(--accent); border-color: transparent; }
+  #f-msg { font-size: 0.88rem; color: var(--accent); font-weight: 600; }
+  footer { padding: 26px 0; font-size: 0.82rem; color: var(--mute); display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px; }
+</style>
+</head>
+<body>
+<div class="proto-bar">Prototyp strony portfolio dla firmy usługowej (dane i realizacje poglądowe)</div>
+
+<div class="wrap">
+  <nav>
+    <a href="#top" class="brand">Kowalski <span>Usługi</span></a>
+    <div class="menu">
+      <a href="#uslugi">Usługi</a>
+      <a href="#realizacje">Realizacje</a>
+      <a href="#o-firmie">O firmie</a>
+      <a href="#kontakt" class="btn">Bezpłatna wycena</a>
+    </div>
+  </nav>
+
+  <header id="top" class="hero">
+    <div>
+      <span class="eyebrow">Solidne wykonanie • Terminowość</span>
+      <h1>Prosta strona, która zbiera zapytania od klientów.</h1>
+      <p>Przejrzysta prezentacja usług, galeria dotychczasowych realizacji z filtrowaniem i szybki kontakt telefoniczny lub przez formularz — dopasowane do Twojej branży, kolorów i zdjęć.</p>
+      <div class="cta-row">
+        <a href="#kontakt" class="btn">Wyślij zapytanie</a>
+        <a href="tel:+48600000000" class="btn-out">Tel.: 600 000 000</a>
+      </div>
+    </div>
+    <aside class="hero-card">
+      <div style="font-weight:800; font-size:1.05rem; margin-bottom:10px;">Szybkie informacje</div>
+      <div class="kv"><span>Obszar działania</span><strong>Całe województwo</strong></div>
+      <div class="kv"><span>Czas odpowiedzi</span><strong>Do 24 godzin</strong></div>
+      <div class="kv"><span>Wycena</span><strong>Bezpłatna</strong></div>
+      <div class="kv"><span>Kontakt</span><strong>Tel. / e-mail / formularz</strong></div>
+    </aside>
+  </header>
+
+  <section id="uslugi">
+    <span class="eyebrow">Zakres prac</span>
+    <h2>Czym się zajmujemy</h2>
+    <p class="sub">Każdą usługę można szybko edytować i rozbudować o szczegółowe widełki cenowe.</p>
+    <div class="srv-grid">
+      <div class="srv"><span class="no">01</span><h3>Prace kompleksowe</h3><p>Pełna realizacja od pomiaru i przygotowania kosztorysu po odbiór gotowego zlecenia.</p></div>
+      <div class="srv"><span class="no">02</span><h3>Modernizacje</h3><p>Odświeżenie istniejących instalacji lub przestrzeni bez zbędnych przestojów.</p></div>
+      <div class="srv"><span class="no">03</span><h3>Serwis i poprawki</h3><p>Szybkie usuwanie usterek i przeglądy okresowe dla klientów indywidualnych i firm.</p></div>
+      <div class="srv"><span class="no">04</span><h3>Doradztwo</h3><p>Dobór materiałów i rozwiązań pod realny budżet oraz późniejsze koszty utrzymania.</p></div>
+    </div>
+  </section>
+
+  <section id="realizacje">
+    <span class="eyebrow">Portfolio</span>
+    <h2>Wybrane realizacje</h2>
+    <p class="sub">Kliknij dowolną kategorię lub realizację — w wersji finalnej pojawią się tu Twoje prawdziwe zdjęcia i krótkie opisy efektów.</p>
+    <div class="filters">
+      <button type="button" class="f-btn active" data-cat="all">Wszystkie</button>
+      <button type="button" class="f-btn" data-cat="wnetrza">Wnętrza</button>
+      <button type="button" class="f-btn" data-cat="techniczne">Techniczne</button>
+      <button type="button" class="f-btn" data-cat="serwis">Serwis</button>
+    </div>
+    <div class="proj-grid" id="proj-grid"></div>
+  </section>
+
+  <section id="o-firmie">
+    <span class="eyebrow">O firmie</span>
+    <h2>Rzetelna robota bez ukrytych kosztów</h2>
+    <p class="sub" style="margin-bottom:0; max-width:680px;">Działamy bezpośrednio — od pierwszego telefonu po zakończenie prac rozmawiasz z wykonawcą. Każde zlecenie poprzedza jasny zakres, termin i pisemna wycena. Stawiamy na estetyczne wykończenie i porządek na miejscu pracy.</p>
+  </section>
+
+  <section id="kontakt" style="border-bottom:0;">
+    <div class="contact-grid">
+      <div>
+        <span class="eyebrow">Kontakt</span>
+        <h2>Opisz krótko, czego potrzebujesz</h2>
+        <p class="sub">Oddzwaniamy lub odpisujemy zazwyczaj tego samego dnia. Możesz też napisać bezpośrednio na e-mail albo zadzwonić.</p>
+        <div style="display:flex; flex-direction:column; gap:10px; align-items:flex-start;">
+          <a href="tel:+48600000000" class="btn-out">Zadzwoń: 600 000 000</a>
+          <a href="mailto:strazynskimaksymilian@gmail.com" class="btn-out">Napisz e-mail</a>
+        </div>
+      </div>
+      <form id="c-form">
+        <input type="text" required placeholder="Imię i nazwisko / firma">
+        <input type="email" required placeholder="Twój e-mail lub telefon">
+        <textarea rows="4" required placeholder="Krótki opis zlecenia i termin..."></textarea>
+        <button type="submit" class="btn">Wyślij zapytanie</button>
+        <div id="f-msg"></div>
+      </form>
+    </div>
+  </section>
+
+  <footer>
+    <span>Prototyp: Maksymilian Strażyński</span>
+    <span><a href="https://halocybina.github.io/strony/" style="color:var(--accent); text-decoration:underline;">Wróć do oferty →</a></span>
+  </footer>
+</div>
+
+<div class="modal" id="modal" role="dialog" aria-modal="true">
+  <div class="m-card">
+    <div class="m-head" id="m-head"><strong id="m-cat" style="font-family:var(--f-mono); font-size:0.78rem; text-transform:uppercase;"></strong></div>
+    <div class="m-body">
+      <h3 id="m-title"></h3>
+      <p id="m-desc"></p>
+      <button type="button" class="btn" id="m-close">Zamknij</button>
+    </div>
+  </div>
+</div>
+
+<script>
+const PROJECTS = [
+  { cat: "wnetrza", label: "Wnętrza", title: "Realizacja #1 — Biuro usługowe", col: "linear-gradient(145deg,#334155,#1E293B)", desc: "Przykładowy opis zlecenia: zakres prac, użyte materiały, czas wykonania (5 dni roboczych) i korzyść dla klienta." },
+  { cat: "techniczne", label: "Techniczne", title: "Realizacja #2 — Modernizacja obiektu", col: "linear-gradient(145deg,#9A3412,#431407)", desc: "Przykładowy opis prac technicznych wraz ze zdjęciami przed/po oraz protokołem odbioru." },
+  { cat: "serwis", label: "Serwis", title: "Realizacja #3 — Przegląd i poprawki", col: "linear-gradient(145deg,#1E4E4A,#0F2927)", desc: "Szybka diagnoza i naprawa w 24h dla lokalnego przedsiębiorcy, bez konieczności wstrzymywania pracy firmy." },
+  { cat: "wnetrza", label: "Wnętrza", title: "Realizacja #4 — Lokal handlowy", col: "linear-gradient(145deg,#57534E,#292524)", desc: "Przygotowanie lokalu pod otwarcie — czyste wykończenie i terminowe przekazanie kluczy." },
+  { cat: "techniczne", label: "Techniczne", title: "Realizacja #5 — Instalacja nowa", col: "linear-gradient(145deg,#B45309,#451A03)", desc: "Kompletny montaż od podstaw według projektu, przetestowany przed oddaniem." },
+  { cat: "serwis", label: "Serwis", title: "Realizacja #6 — Stała opieka", col: "linear-gradient(145deg,#3730A3,#1E1B4B)", desc: "Cykliczny serwis i szybka reakcja na zgłoszenia dla stałego klienta biznesowego." }
+];
+let filter = "all";
+function render() {
+  const list = filter === "all" ? PROJECTS : PROJECTS.filter((p) => p.cat === filter);
+  document.getElementById("proj-grid").innerHTML = list.map((p, idx) => `
+    <button type="button" class="proj" data-idx="${PROJECTS.indexOf(p)}">
+      <div class="p-img" style="background:${p.col};"><span>${p.label}</span><span style="font-family:var(--f-mono); font-size:0.75rem;">Zobacz +</span></div>
+      <div class="p-body"><small>${p.label}</small><strong>${p.title}</strong></div>
+    </button>
+  `).join("");
+  document.querySelectorAll(".proj").forEach((el) => el.addEventListener("click", () => {
+    const p = PROJECTS[parseInt(el.dataset.idx, 10)];
+    document.getElementById("m-head").style.background = p.col;
+    document.getElementById("m-cat").textContent = p.label;
+    document.getElementById("m-title").textContent = p.title;
+    document.getElementById("m-desc").textContent = p.desc;
+    document.getElementById("modal").classList.add("open");
+  }));
+}
+render();
+document.querySelectorAll(".f-btn").forEach((b) => b.addEventListener("click", () => {
+  document.querySelectorAll(".f-btn").forEach((x) => x.classList.remove("active"));
+  b.classList.add("active"); filter = b.dataset.cat; render();
+}));
+document.getElementById("m-close").addEventListener("click", () => document.getElementById("modal").classList.remove("open"));
+document.getElementById("modal").addEventListener("click", (e) => { if (e.target.id === "modal") e.target.classList.remove("open"); });
+document.getElementById("c-form").addEventListener("submit", (e) => {
+  e.preventDefault();
+  document.getElementById("f-msg").textContent = "Dziękujemy! W wersji produkcyjnej formularz wyśle zgłoszenie prosto na Twój e-mail.";
+  e.target.reset();
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,619 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#0F172A">
+<title>Darmowy Kalkulator Podsieci CIDR / VLSM + Mini-Test INF.02 &amp; INF.03 (Zima 2027)</title>
+<meta name="description" content="Darmowe narzędzia bez reklam i bez logowania dla technika informatyka: kalkulator IPv4/CIDR i VLSM krok po kroku, mini-test 10 podchwytliwych pytań CKE INF.02/INF.03 oraz ściąga portów i T568A/B.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Instrument+Sans:wght@400;500;600&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../site.css">
+</head>
+<body>
+<div class="wrap">
+  <nav class="site-nav">
+    <a href="./" class="brand"><span class="mark"></span><span>Egzamin IT • <em>Narzędzia</em></span></a>
+    <div class="nav-links">
+      <a href="../inf03/">INF.03</a>
+      <a href="../inf02/">INF.02</a>
+      <a href="https://www.naffy.io/egzamin-it" target="_blank" rel="noopener" class="btn">Sklep →</a>
+    </div>
+  </nav>
+
+  <header class="hero-solo">
+    <span class="eyebrow">100% za darmo • Zero reklam • Zero logowania</span>
+    <h1>Narzędzia ratunkowe pod <span class="hl">INF.02 i INF.03</span></h1>
+    <p class="lead" style="margin-bottom:0;">Policz podsieci CIDR i VLSM dokładnie jak w kluczu CKE, przerób 10 najbardziej podchwytliwych pytań i miej pod ręką ściągę portów oraz T568A/B. Działa nawet offline na telefonie.</p>
+  </header>
+
+  <div class="tabs" role="tablist">
+    <button type="button" class="tab-btn active" data-tab="calc">1. Kalkulator CIDR / VLSM</button>
+    <button type="button" class="tab-btn" data-tab="quiz">2. Mini-Test (10 pytań CKE)</button>
+    <button type="button" class="tab-btn" data-tab="cheat">3. Ściąga 1-Ekranowa</button>
+  </div>
+
+  <!-- ZAKŁADKA 1: KALKULATOR -->
+  <section id="tab-calc" class="panel active" style="padding:0;">
+    <div class="tool">
+      <div class="sub-tabs">
+        <button type="button" class="sub-btn active" id="mode-cidr-btn">CIDR (1 podsieć)</button>
+        <button type="button" class="sub-btn" id="mode-vlsm-btn">VLSM (podział krok po kroku)</button>
+      </div>
+
+      <div id="box-cidr">
+        <div class="form-row">
+          <div>
+            <label class="lbl" for="cidr-ip">Adres IPv4 (lub IP/maska)</label>
+            <input type="text" id="cidr-ip" value="192.168.10.35" placeholder="np. 192.168.10.35">
+          </div>
+          <div>
+            <label class="lbl" for="cidr-prefix">Prefiks / maska</label>
+            <select id="cidr-prefix"></select>
+          </div>
+          <button type="button" class="btn" id="btn-calc-cidr">Policz podsieć</button>
+        </div>
+        <div class="chips">
+          <span>Przykłady CKE:</span>
+          <button type="button" class="btn-ghost" data-ex-cidr="192.168.10.35/26">192.168.10.35/26</button>
+          <button type="button" class="btn-ghost" data-ex-cidr="172.16.45.130/25">172.16.45.130/25</button>
+          <button type="button" class="btn-ghost" data-ex-cidr="10.0.12.200/27">10.0.12.200/27</button>
+          <button type="button" class="btn-ghost" data-ex-cidr="192.168.100.14/30">192.168.100.14/30</button>
+        </div>
+        <div id="cidr-out"></div>
+      </div>
+
+      <div id="box-vlsm" style="display:none;">
+        <div class="form-row-vlsm">
+          <div>
+            <label class="lbl" for="vlsm-net">Sieć bazowa (CIDR)</label>
+            <input type="text" id="vlsm-net" value="192.168.10.0/24" placeholder="np. 192.168.10.0/24">
+          </div>
+          <div>
+            <label class="lbl" for="vlsm-hosts">Liczby potrzebnych hostów (po przecinku)</label>
+            <input type="text" id="vlsm-hosts" value="60, 25, 10, 2" placeholder="np. 60, 25, 10, 2">
+          </div>
+          <button type="button" class="btn" id="btn-calc-vlsm">Podziel VLSM</button>
+        </div>
+        <div class="chips">
+          <span>Przykłady CKE:</span>
+          <button type="button" class="btn-ghost" data-ex-vlsm="192.168.10.0/24|60, 25, 10, 2">Biuro 60/25/10/2</button>
+          <button type="button" class="btn-ghost" data-ex-vlsm="172.16.0.0/23|200, 120, 50, 14, 2">Szkoła /23</button>
+          <button type="button" class="btn-ghost" data-ex-vlsm="10.10.0.0/25|40, 20, 12, 2">Oddział /25</button>
+        </div>
+        <div id="vlsm-out"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ZAKŁADKA 2: QUIZ -->
+  <section id="tab-quiz" class="panel" style="padding:0;">
+    <div class="tool">
+      <div class="sub-tabs">
+        <button type="button" class="sub-btn active" data-qmode="mix">Mix (10 pytań: INF.02 + INF.03)</button>
+        <button type="button" class="sub-btn" data-qmode="inf02">Tylko INF.02 (5 pytań)</button>
+        <button type="button" class="sub-btn" data-qmode="inf03">Tylko INF.03 (5 pytań)</button>
+      </div>
+      <div id="quiz-box"></div>
+    </div>
+  </section>
+
+  <!-- ZAKŁADKA 3: ŚCIĄGA -->
+  <section id="tab-cheat" class="panel" style="padding:0;">
+    <div class="cheat-grid">
+      <div class="card">
+        <h3>Najczęstsze porty TCP/UDP (CKE)</h3>
+        <div class="tbl-wrap" style="margin-top:0;">
+          <table style="min-width:0;">
+            <thead><tr><th>Port</th><th>Protokół</th><th>Usługa</th></tr></thead>
+            <tbody>
+              <tr><td class="mono">20 / 21</td><td>TCP</td><td>FTP (dane / sterowanie)</td></tr>
+              <tr><td class="mono">22</td><td>TCP</td><td>SSH / SFTP / SCP</td></tr>
+              <tr><td class="mono">23</td><td>TCP</td><td>Telnet (nieszyfrowany)</td></tr>
+              <tr><td class="mono">25 / 587</td><td>TCP</td><td>SMTP (wysyłka maili)</td></tr>
+              <tr><td class="mono">53</td><td>UDP / TCP</td><td>DNS (zapytania / transfer strefy)</td></tr>
+              <tr><td class="mono">67 / 68</td><td>UDP</td><td>DHCP (serwer / klient)</td></tr>
+              <tr><td class="mono">80 / 443</td><td>TCP</td><td>HTTP / HTTPS (TLS)</td></tr>
+              <tr><td class="mono">110 / 143</td><td>TCP</td><td>POP3 / IMAP (odbiór maili)</td></tr>
+              <tr><td class="mono">445</td><td>TCP</td><td>SMB / Samba (udziały plików)</td></tr>
+              <tr><td class="mono">3306</td><td>TCP</td><td>MySQL / MariaDB</td></tr>
+              <tr><td class="mono">3389</td><td>TCP/UDP</td><td>RDP (Pulpit zdalny)</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>Skrętka RJ-45: T568B vs T568A</h3>
+        <div style="font-size:0.86rem; color:var(--mute); margin-bottom:10px;">Patrząc na wtyk z <strong style="color:var(--ink);">zatrzaskiem od dołu</strong> (złote piny do siebie), pin 1 jest po lewej:</div>
+        <div style="display:grid; grid-template-columns:1fr 1fr; gap:14px;">
+          <div>
+            <div class="eyebrow" style="margin-bottom:6px;">T568B (najczęstszy)</div>
+            <div id="wires-b"></div>
+          </div>
+          <div>
+            <div class="eyebrow" style="margin-bottom:6px;">T568A (kros: A↔B)</div>
+            <div id="wires-a"></div>
+          </div>
+        </div>
+        <div style="margin-top:12px; font-size:0.86rem; color:#C3CEDF;">Prosty: <strong>B↔B</strong> (lub A↔A). Krosowany: <strong>A↔B</strong> (zamienione pary 1–2 i 3–6).</div>
+      </div>
+
+      <div class="card wide">
+        <h3>5 największych pułapek na praktycznym INF.03 (nie trać punktów!)</h3>
+        <div class="traps">
+          <div class="trap"><strong>1. SQL:</strong> Nigdy <code>WHERE COUNT(*) &gt; 2</code> — dla grup zawsze używaj <code>HAVING</code>.</div>
+          <div class="trap"><strong>2. PHP:</strong> Pusty <code>$_POST</code>? Brakuje atrybutu <code>name="..."</code> w <code>&lt;input&gt;</code> (samo <code>id</code> nie wystarcza).</div>
+          <div class="trap"><strong>3. JS:</strong> <code>.value</code> to zawsze tekst! Zawsze <code>Number()</code> lub <code>parseFloat()</code> przed dodawaniem.</div>
+          <div class="trap"><strong>4. GIMP:</strong> Na koniec kliknij <em>Wyeksportuj jako...</em> (<code>.png/.jpg</code>), nie <em>Zapisz jako</em> (<code>.xcf</code>).</div>
+          <div class="trap"><strong>5. MySQLi:</strong> Pamiętaj o <code>mysqli_set_charset($c,'utf8')</code> i zamknięciu <code>mysqli_close($c)</code>.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="promo-head">
+    <span class="eyebrow">/Pakiety offline</span>
+    <h2>Chcesz cały zestaw offline (PDF + 50 pytań CKE + gotowce)?</h2>
+    <p>Bez internetu, na telefon i komputer — na ostatni wieczór przed egzaminem.</p>
+  </div>
+  <div class="plans" style="margin-bottom:70px;">
+    <div class="plan">
+      <div>
+        <span class="tag">INF.03 • 7–13.01.2027</span>
+        <h3>Pakiet Ratunkowy INF.03</h3>
+        <div class="price">19 zł</div>
+        <div class="price-old"><s>39 zł</s></div>
+      </div>
+      <p>14 str. PDF (SQL, PHP/MySQLi, HTML5/CSS3, JS, GIMP) + trener 50 pytań offline + 8 gotowców kodu + checklista 30 pkt.</p>
+      <div class="plan-actions">
+        <a href="https://www.naffy.io/egzamin-it/pakiet-ratunkowy-inf03" target="_blank" rel="noopener" class="btn">Kup przez BLIK (19 zł)</a>
+        <a href="../inf03/" class="btn-ghost">Zobacz zawartość INF.03 →</a>
+      </div>
+    </div>
+    <div class="plan feat">
+      <div>
+        <span class="tag">BESTSELLER • OSZCZĘDZASZ 9 ZŁ</span>
+        <h3>Pakiet DUO: INF.02 + INF.03</h3>
+        <div class="price">29 zł</div>
+        <div class="price-old"><s>38 zł</s></div>
+      </div>
+      <p>Oba poradniki PDF (28 stron) + oba interaktywne trenery offline (100 pytań CKE) + 16 gotowców (Cisco, Linux, SQL, PHP, JS).</p>
+      <div class="plan-actions">
+        <a href="https://www.naffy.io/egzamin-it/pakiet-duo" target="_blank" rel="noopener" class="btn">Kup DUO przez BLIK (29 zł)</a>
+        <a href="../inf02/" class="btn-ghost">Zobacz też Pakiet INF.02 →</a>
+      </div>
+    </div>
+    <div class="plan">
+      <div>
+        <span class="tag">INF.02 • 7–19.01.2027</span>
+        <h3>Pakiet Ratunkowy INF.02</h3>
+        <div class="price">19 zł</div>
+        <div class="price-old"><s>39 zł</s></div>
+      </div>
+      <p>14 str. PDF (VLSM, T568A/B, RAID, AD/DHCP/GPO, Linux CLI, Cisco IOS) + trener 50 pytań offline + checklista 30 pkt.</p>
+      <div class="plan-actions">
+        <a href="https://www.naffy.io/egzamin-it/pakiet-ratunkowy-inf02" target="_blank" rel="noopener" class="btn">Kup przez BLIK (19 zł)</a>
+        <a href="../inf02/" class="btn-ghost">Zobacz zawartość INF.02 →</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="contact">
+  <div class="wrap">
+    <div>
+      <h2>Znalazłeś błąd albo brakuje czegoś?</h2>
+      <p>Darmowe narzędzia edukacyjne — niezależny projekt, nie jest oficjalnym produktem CKE.</p>
+    </div>
+    <div><a class="btn" href="mailto:strazynskimaksymilian@gmail.com">strazynskimaksymilian@gmail.com</a></div>
+  </div>
+</div>
+<div class="wrap"><footer><a href="../">Strona główna</a> &nbsp;/&nbsp; <a href="../strony/">Strony WWW</a> &nbsp;/&nbsp; <a href="../inf03/">INF.03</a> &nbsp;/&nbsp; <a href="../inf02/">INF.02</a></footer></div>
+<script>
+// === ZAKŁADKI ===
+document.querySelectorAll(".tab-btn").forEach(btn => {
+  btn.addEventListener("click", () => {
+    document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+    document.querySelectorAll(".panel").forEach(p => p.classList.remove("active"));
+    btn.classList.add("active");
+    document.getElementById("tab-" + btn.dataset.tab).classList.add("active");
+  });
+});
+
+// === IPv4 / CIDR / VLSM (operacje bez znaku >>> 0) ===
+function parseIp(str) {
+  const parts = String(str).trim().split(".");
+  if (parts.length !== 4) return null;
+  let num = 0;
+  for (let i = 0; i < 4; i++) {
+    if (!/^\d{1,3}$/.test(parts[i])) return null;
+    const oct = parseInt(parts[i], 10);
+    if (oct < 0 || oct > 255) return null;
+    num = ((num << 8) | oct) >>> 0;
+  }
+  return num >>> 0;
+}
+
+function intToIp(n) {
+  n = n >>> 0;
+  return [(n >>> 24) & 255, (n >>> 16) & 255, (n >>> 8) & 255, n & 255].join(".");
+}
+
+function prefixToMask(p) {
+  if (p <= 0) return 0 >>> 0;
+  if (p >= 32) return 0xffffffff >>> 0;
+  return (0xffffffff << (32 - p)) >>> 0;
+}
+
+function ipType(n) {
+  const a = (n >>> 24) & 255;
+  const b = (n >>> 16) & 255;
+  if (a === 10) return "Prywatny (RFC 1918, klasa A)";
+  if (a === 172 && b >= 16 && b <= 31) return "Prywatny (RFC 1918, klasa B)";
+  if (a === 192 && b === 168) return "Prywatny (RFC 1918, klasa C)";
+  if (a === 127) return "Loopback (localhost)";
+  if (a === 169 && b === 254) return "APIPA (brak odpowiedzi DHCP)";
+  if (a >= 224 && a <= 239) return "Multicast (klasa D)";
+  return "Publiczny (routable)";
+}
+
+function toBin32(n) {
+  return (n >>> 0).toString(2).padStart(32, "0");
+}
+
+function formatBinSplit(n, prefix) {
+  const b = toBin32(n);
+  let html = "";
+  for (let i = 0; i < 32; i++) {
+    if (i > 0 && i % 8 === 0) html += ".";
+    if (i === prefix) html += '<span class="b-sep">|</span>';
+    html += `<span class="${i < prefix ? "b-net" : "b-host"}">${b[i]}</span>`;
+  }
+  return html;
+}
+
+function calcCidrObj(ipStr, prefix) {
+  const raw = String(ipStr).trim();
+  if (raw.includes("/")) {
+    const sp = raw.split("/");
+    ipStr = sp[0];
+    const p2 = parseInt(sp[1], 10);
+    if (!Number.isNaN(p2) && p2 >= 1 && p2 <= 30) prefix = p2;
+  }
+  const ip = parseIp(ipStr);
+  if (ip === null) return { error: "Nieprawidłowy adres IPv4 (wpisz np. 192.168.10.35)." };
+  if (prefix < 1 || prefix > 30) return { error: "Wybierz prefiks w zakresie /1 – /30." };
+  const mask = prefixToMask(prefix);
+  const wildcard = (~mask) >>> 0;
+  const net = (ip & mask) >>> 0;
+  const bcast = (net | wildcard) >>> 0;
+  const total = Math.pow(2, 32 - prefix);
+  const usable = total - 2;
+  const first = (net + 1) >>> 0;
+  const last = (bcast - 1) >>> 0;
+  return {
+    ip, prefix, mask, wildcard, net, bcast, total, usable, first, last,
+    netStr: intToIp(net),
+    bcastStr: intToIp(bcast),
+    maskStr: intToIp(mask),
+    wildStr: intToIp(wildcard),
+    firstStr: intToIp(first),
+    lastStr: intToIp(last),
+    type: ipType(net),
+    step: 256 - ((mask >>> ((3 - Math.floor((prefix - 1) / 8)) * 8)) & 255)
+  };
+}
+
+function calcVlsmObj(netCidr, hostsArr) {
+  const parts = String(netCidr).trim().split("/");
+  if (parts.length !== 2) return { error: "Podaj sieć bazową w formacie CIDR, np. 192.168.10.0/24." };
+  const baseIp = parseIp(parts[0]);
+  const basePrefix = parseInt(parts[1], 10);
+  if (baseIp === null || !/^\d+$/.test(parts[1]) || basePrefix < 8 || basePrefix > 30) {
+    return { error: "Nieprawidłowa sieć bazowa (obsługiwane /8 – /30)." };
+  }
+  const baseMask = prefixToMask(basePrefix);
+  const baseNet = (baseIp & baseMask) >>> 0;
+  const baseBcast = (baseNet | ((~baseMask) >>> 0)) >>> 0;
+  const baseSize = Math.pow(2, 32 - basePrefix);
+
+  const reqs = hostsArr
+    .map((h, i) => ({ name: "Podsieć " + String.fromCharCode(65 + (i % 26)) + (i >= 26 ? i : ""), needed: parseInt(h, 10) }))
+    .filter(x => !Number.isNaN(x.needed) && x.needed > 0);
+  if (reqs.length === 0) return { error: "Wpisz co najmniej jedną dodatnią liczbę hostów (np. 60, 25, 10, 2)." };
+
+  // Sortowanie malejąco (największe podsieci pierwsze — klucz VLSM!)
+  reqs.sort((a, b) => b.needed - a.needed);
+
+  let cursor = baseNet;
+  const rows = [];
+  let usedTotal = 0;
+  for (const r of reqs) {
+    let hostBits = 2;
+    while (Math.pow(2, hostBits) - 2 < r.needed) {
+      hostBits++;
+      if (hostBits > 24) return { error: "Zbyt duża liczba hostów dla jednej podsieci." };
+    }
+    const prefix = 32 - hostBits;
+    const block = Math.pow(2, hostBits);
+    const net = cursor >>> 0;
+    const bcast = (net + block - 1) >>> 0;
+    if (net + block - 1 > baseBcast) {
+      return { error: `Brak miejsca w sieci ${intToIp(baseNet)}/${basePrefix} (potrzeba więcej niż ${baseSize} adresów).` };
+    }
+    const mask = prefixToMask(prefix);
+    rows.push({
+      name: r.name,
+      needed: r.needed,
+      usable: block - 2,
+      block,
+      prefix,
+      netStr: intToIp(net),
+      maskStr: intToIp(mask),
+      firstStr: intToIp((net + 1) >>> 0),
+      lastStr: intToIp((bcast - 1) >>> 0),
+      bcastStr: intToIp(bcast)
+    });
+    cursor = (net + block) >>> 0;
+    usedTotal += block;
+  }
+  return {
+    baseNetStr: intToIp(baseNet) + "/" + basePrefix,
+    baseSize,
+    usedTotal,
+    freeAddrs: baseSize - usedTotal,
+    rows
+  };
+}
+
+// Wypełnienie listy prefiksów /1../30
+const prefSel = document.getElementById("cidr-prefix");
+for (let p = 8; p <= 30; p++) {
+  const opt = document.createElement("option");
+  opt.value = String(p);
+  opt.textContent = `/${p}  (${intToIp(prefixToMask(p))})`;
+  if (p === 26) opt.selected = true;
+  prefSel.appendChild(opt);
+}
+
+function renderCidr() {
+  const ipVal = document.getElementById("cidr-ip").value;
+  if (ipVal.includes("/")) {
+    const sp = ipVal.split("/");
+    const p2 = parseInt(sp[1], 10);
+    if (!Number.isNaN(p2) && p2 >= 8 && p2 <= 30) prefSel.value = String(p2);
+  }
+  const res = calcCidrObj(ipVal, parseInt(prefSel.value, 10));
+  const out = document.getElementById("cidr-out");
+  if (res.error) { out.innerHTML = `<div class="err">${res.error}</div>`; return; }
+
+  const copyTxt = `Podsieć ${res.netStr}/${res.prefix} | Maska: ${res.maskStr} | Hosty: ${res.firstStr} - ${res.lastStr} (${res.usable} szt.) | Broadcast: ${res.bcastStr}`;
+  out.innerHTML = `
+    <div class="res-grid">
+      <div class="res-item"><div class="res-k">Adres sieci</div><div class="res-v" style="color:var(--cyan);">${res.netStr}/${res.prefix}</div></div>
+      <div class="res-item"><div class="res-k">Adres rozgłoszeniowy (Broadcast)</div><div class="res-v" style="color:var(--amber);">${res.bcastStr}</div></div>
+      <div class="res-item"><div class="res-k">1. użyteczny host</div><div class="res-v" style="color:var(--green);">${res.firstStr}</div></div>
+      <div class="res-item"><div class="res-k">Ostatni użyteczny host</div><div class="res-v" style="color:var(--green);">${res.lastStr}</div></div>
+      <div class="res-item"><div class="res-k">Użyteczne hosty (2^${32-res.prefix} - 2)</div><div class="res-v">${res.usable} <span style="font-size:0.8rem; color:var(--muted);">(wszystkich: ${res.total})</span></div></div>
+      <div class="res-item"><div class="res-k">Maska / Wildcard</div><div class="res-v">${res.maskStr} <span style="font-size:0.78rem; color:var(--muted);">/ ${res.wildStr}</span></div></div>
+      <div class="res-item" style="grid-column:1/-1;"><div class="res-k">Typ adresu</div><div class="res-v">${res.type}</div></div>
+    </div>
+    <div class="bin-box">
+      <div style="color:var(--muted); font-size:0.74rem; margin-bottom:4px;">Zapis binarny (<span class="b-net">część sieci: ${res.prefix} bit.</span> | <span class="b-host">część hosta: ${32-res.prefix} bit.</span>)</div>
+      <div>IP:&nbsp;&nbsp;&nbsp;&nbsp;${formatBinSplit(res.ip, res.prefix)}</div>
+      <div>Maska: ${formatBinSplit(res.mask, res.prefix)}</div>
+      <div>Sieć:&nbsp;&nbsp;${formatBinSplit(res.net, res.prefix)}</div>
+    </div>
+    <div style="margin-top:10px; display:flex; gap:8px; flex-wrap:wrap;">
+      <button type="button" class="btn-ghost" id="copy-cidr-btn">Kopiuj wynik do notatek</button>
+    </div>
+  `;
+  document.getElementById("copy-cidr-btn").addEventListener("click", (e) => {
+    if (navigator.clipboard) navigator.clipboard.writeText(copyTxt);
+    e.target.textContent = "Skopiowano!";
+    setTimeout(() => { e.target.textContent = "Kopiuj wynik do notatek"; }, 1400);
+  });
+}
+
+function renderVlsm() {
+  const netStr = document.getElementById("vlsm-net").value;
+  const rawHosts = document.getElementById("vlsm-hosts").value.split(/[,\s;]+/).filter(Boolean);
+  const res = calcVlsmObj(netStr, rawHosts);
+  const out = document.getElementById("vlsm-out");
+  if (res.error) { out.innerHTML = `<div class="err">${res.error}</div>`; return; }
+
+  const copyTxt = res.rows.map(r => `${r.name} (${r.needed}h): ${r.netStr}/${r.prefix} | maska ${r.maskStr} | hosty ${r.firstStr}-${r.lastStr} | bcast ${r.bcastStr}`).join("\n");
+  out.innerHTML = `
+    <div style="margin-top:12px; font-size:0.84rem; color:#cbd5e1;">
+      Sieć bazowa: <code>${res.baseNetStr}</code> (${res.baseSize} adr.) • Przydzielono: <strong style="color:var(--green);">${res.usedTotal} adr.</strong> • Wolne: <strong>${res.freeAddrs} adr.</strong>
+    </div>
+    <div class="tbl-wrap">
+      <table>
+        <thead><tr><th>Nazwa</th><th>Wymagane</th><th>Max host.</th><th>Sieć / CIDR</th><th>Maska</th><th>Zakres hostów</th><th>Broadcast</th></tr></thead>
+        <tbody>
+          ${res.rows.map(r => `<tr>
+            <td><strong>${r.name}</strong></td>
+            <td class="mono">${r.needed}</td>
+            <td class="mono">${r.usable}</td>
+            <td class="mono" style="color:var(--cyan); font-weight:700;">${r.netStr}/${r.prefix}</td>
+            <td class="mono">${r.maskStr}</td>
+            <td class="mono" style="color:var(--green);">${r.firstStr} – ${r.lastStr}</td>
+            <td class="mono" style="color:var(--amber);">${r.bcastStr}</td>
+          </tr>`).join("")}
+        </tbody>
+      </table>
+    </div>
+    <div class="steps-box">
+      <strong>Jak to obliczyć ręcznie na egzaminie CKE:</strong>
+      <ol>
+        <li>Posortuj zapotrzebowania na hosty <strong>malejąco</strong> (${res.rows.map(r => r.needed).join(" → ")}).</li>
+        <li>Dla każdej podsieci dobierz najmniejsze <code>h</code> takie, że <code>2^h - 2 ≥ hosty</code> (odejmujesz adres sieci i broadcast).</li>
+        <li>Prefiks to <code>32 - h</code>; kolejna podsieć zaczyna się dokładnie o <code>1</code> wyżej niż poprzedni broadcast.</li>
+      </ol>
+    </div>
+    <div style="margin-top:10px;"><button type="button" class="btn-ghost" id="copy-vlsm-btn">Kopiuj całą tabelę</button></div>
+  `;
+  document.getElementById("copy-vlsm-btn").addEventListener("click", (e) => {
+    if (navigator.clipboard) navigator.clipboard.writeText(copyTxt);
+    e.target.textContent = "Skopiowano tabelę!";
+    setTimeout(() => { e.target.textContent = "Kopiuj całą tabelę"; }, 1400);
+  });
+}
+
+document.getElementById("mode-cidr-btn").addEventListener("click", () => {
+  document.getElementById("mode-cidr-btn").classList.add("active");
+  document.getElementById("mode-vlsm-btn").classList.remove("active");
+  document.getElementById("box-cidr").style.display = "block";
+  document.getElementById("box-vlsm").style.display = "none";
+});
+document.getElementById("mode-vlsm-btn").addEventListener("click", () => {
+  document.getElementById("mode-vlsm-btn").classList.add("active");
+  document.getElementById("mode-cidr-btn").classList.remove("active");
+  document.getElementById("box-vlsm").style.display = "block";
+  document.getElementById("box-cidr").style.display = "none";
+  renderVlsm();
+});
+document.getElementById("btn-calc-cidr").addEventListener("click", renderCidr);
+document.getElementById("btn-calc-vlsm").addEventListener("click", renderVlsm);
+document.getElementById("cidr-prefix").addEventListener("change", () => {
+  const ipEl = document.getElementById("cidr-ip");
+  if (ipEl.value.includes("/")) ipEl.value = ipEl.value.split("/")[0];
+  renderCidr();
+});
+document.querySelectorAll("[data-ex-cidr]").forEach(b => b.addEventListener("click", () => {
+  const [ip, p] = b.dataset.exCidr.split("/");
+  document.getElementById("cidr-ip").value = ip;
+  prefSel.value = p;
+  renderCidr();
+}));
+document.querySelectorAll("[data-ex-vlsm]").forEach(b => b.addEventListener("click", () => {
+  const [n, h] = b.dataset.exVlsm.split("|");
+  document.getElementById("vlsm-net").value = n;
+  document.getElementById("vlsm-hosts").value = h;
+  renderVlsm();
+}));
+renderCidr();
+
+// === MINI-TEST 10 PYTAŃ ===
+const QUESTIONS = [
+  { tag: "INF.02", q: "Ile maksymalnie użytecznych adresów hostów można zaadresować w podsieci z maską <code>/26</code> (<code>255.255.255.192</code>)?", opts: ["64", "62", "30", "126"], ans: 1, exp: "Zostaje 6 bitów na hosty: 2^6 - 2 = 64 - 2 = 62 (odejmujemy adres sieci i broadcast)." },
+  { tag: "INF.02", q: "Który standard ułożenia żył we wtyku RJ-45 zaczyna się od: <strong>biało-pomarańczowy, pomarańczowy, biało-zielony, niebieski</strong>?", opts: ["T568A", "T568B", "Token Ring", "RS-232"], ans: 1, exp: "To T568B. W standardzie T568A na pinach 1–2 i 3–6 zamienia się parę pomarańczową z zieloną." },
+  { tag: "INF.02", q: "Użytkownik ma uprawnienie <strong>Udostępnianie: Pełna kontrola</strong> oraz <strong>NTFS: Odczyt</strong>. Co faktycznie może robić przez sieć?", opts: ["Wszystko (Pełna kontrola)", "Tylko odczyt", "Odczyt i zapis", "Brak dostępu"], ans: 1, exp: "Przy dostępie sieciowym Windows zawsze wygrywa uprawnienie bardziej restrykcyjne — tutaj NTFS: Odczyt." },
+  { tag: "INF.02", q: "Jakie polecenie Cisco IOS zapisuje aktualną konfigurację RAM do pamięci nieulotnej NVRAM (żeby nie zniknęła po restarcie)?", opts: ["save config", "copy running-config startup-config", "commit system", "write erase"], ans: 1, exp: "Krócej: copy run start (lub wr). Bez tego po wyłączeniu switcha/routera wszystko znika!" },
+  { tag: "INF.02", q: "Jaką wartość ósemkową w Linux <code>chmod</code> daje uprawnienie <code>rwxr-xr--</code>?", opts: ["755", "754", "644", "744"], ans: 1, exp: "rwx = 4+2+1 = 7, r-x = 4+1 = 5, r-- = 4. Razem 754." },
+  { tag: "INF.03", q: "Która klauzula SQL filtruje gotowe grupy utworzone przez <code>GROUP BY</code> (np. <code>COUNT(*) &gt; 2</code>)?", opts: ["WHERE", "HAVING", "ORDER BY", "DISTINCT"], ans: 1, exp: "WHERE działa przed grupowaniem. Warunki na funkcjach agregujących grup stawiamy zawsze w HAVING." },
+  { tag: "INF.03", q: "Czym różni się <code>COUNT(*)</code> od <code>COUNT(email)</code> w SQL?", opts: ["Niczym", "COUNT(email) pomija wartości NULL", "COUNT(email) liczy tylko unikalne", "COUNT(*) działa tylko z JOIN"], ans: 1, exp: "COUNT(*) liczy wszystkie wiersze tabeli, a COUNT(kolumna) pomija wiersze, gdzie kolumna ma wartość NULL." },
+  { tag: "INF.03", q: "Dlaczego w PHP <code>$_POST['wiek']</code> bywa puste mimo wypełnionego <code>&lt;input id=\"wiek\" type=\"number\"&gt;</code>?", opts: ["Input musi być typu text", "Brakuje atrybutu name=\"wiek\"", "Trzeba użyć metody GET", "Brakuje session_start()"], ans: 1, exp: "Przeglądarka wysyła w formularzu wyłącznie pola posiadające atrybut name. Samo id służy tylko do CSS/JS/label." },
+  { tag: "INF.03", q: "Co wyjdzie w JS z <code>inputA.value + inputB.value</code>, gdy użytkownik wpisze <code>4</code> i <code>5</code>?", opts: ["9", "\"45\" (tekst)", "NaN", "undefined"], ans: 1, exp: ".value to zawsze string, więc operator + skleja teksty w \"45\". Użyj Number() albo parseFloat()." },
+  { tag: "INF.03", q: "Dlaczego przycisk <code>&lt;button&gt;Oblicz&lt;/button&gt;</code> wewnątrz <code>&lt;form&gt;</code> potrafi wyczyścić wynik JS?", opts: ["Błąd pamięci przeglądarki", "Domyślny typ to type=\"submit\", więc przeładowuje stronę", "CSS ukrywa element", "JS nie działa w form"], ans: 1, exp: "Dodaj type=\"button\" albo użyj event.preventDefault(), aby formularz nie przeładował strony." }
+];
+
+let qMode = "mix";
+let qList = [];
+let qIdx = 0;
+let qScore = 0;
+let qLocked = false;
+
+function startQuiz(mode) {
+  qMode = mode;
+  qList = mode === "mix" ? [...QUESTIONS] : QUESTIONS.filter(x => x.tag.toLowerCase() === mode);
+  qIdx = 0; qScore = 0; qLocked = false;
+  renderQuiz();
+}
+
+function renderQuiz() {
+  const box = document.getElementById("quiz-box");
+  if (qIdx >= qList.length) {
+    const pct = Math.round((qScore / qList.length) * 100);
+    const pass = pct >= 50 ? "Zdajesz próg pisemny CKE (50%)!" : "Powtórz pułapki — do 50% jeszcze trochę brakuje.";
+    const col = pct >= 75 ? "var(--green)" : (pct >= 50 ? "var(--amber)" : "var(--red)");
+    box.innerHTML = `
+      <div style="text-align:center; padding:14px 4px;">
+        <div style="font-size:2.2rem; font-weight:900; color:${col};">${qScore} / ${qList.length} (${pct}%)</div>
+        <div style="font-weight:700; margin:6px 0 8px;">${pass}</div>
+        <p style="color:var(--muted); font-size:0.88rem; max-width:520px; margin:0 auto 16px;">W pełnych pakietach offline masz <strong>50 pytań INF.02</strong> + <strong>50 pytań INF.03</strong> (symulacja 40/60 min) i oba poradniki PDF.</p>
+        <div style="display:flex; gap:10px; justify-content:center; flex-wrap:wrap;">
+          <a href="https://www.naffy.io/egzamin-it" target="_blank" rel="noopener" class="btn">Zobacz pakiety offline (od 19 zł)</a>
+          <button type="button" class="btn-ghost" id="q-retry">Powtórz test</button>
+        </div>
+      </div>
+    `;
+    document.getElementById("q-retry").addEventListener("click", () => startQuiz(qMode));
+    return;
+  }
+  const cur = qList[qIdx];
+  box.innerHTML = `
+    <div style="display:flex; justify-content:space-between; font-size:0.8rem; color:var(--cyan); font-weight:700; margin-bottom:10px;">
+      <span>${cur.tag} • Podchwytliwe CKE</span>
+      <span>Pytanie ${qIdx + 1} / ${qList.length}</span>
+    </div>
+    <p style="font-size:1rem; font-weight:700; margin:0 0 12px;">${cur.q}</p>
+    <div>${cur.opts.map((o, i) => `<button type="button" class="q-opt" data-i="${i}">${["A","B","C","D"][i]}) ${o}</button>`).join("")}</div>
+    <div id="q-fb"></div>
+  `;
+  box.querySelectorAll(".q-opt").forEach(btn => {
+    btn.addEventListener("click", () => {
+      if (qLocked) return;
+      qLocked = true;
+      const pick = parseInt(btn.dataset.i, 10);
+      if (pick === cur.ans) qScore++;
+      box.querySelectorAll(".q-opt").forEach((b, i) => {
+        b.disabled = true;
+        if (i === cur.ans) b.classList.add("ok");
+        else if (i === pick) b.classList.add("bad");
+      });
+      document.getElementById("q-fb").innerHTML = `
+        <div class="q-exp"><strong>${pick === cur.ans ? "Dobrze!" : "Pudło!"}</strong> ${cur.exp}</div>
+        <div style="text-align:right; margin-top:10px;">
+          <button type="button" class="btn" id="q-next">${qIdx === qList.length - 1 ? "Zobacz wynik" : "Następne pytanie →"}</button>
+        </div>
+      `;
+      document.getElementById("q-next").addEventListener("click", () => {
+        qIdx++; qLocked = false; renderQuiz();
+      });
+    });
+  });
+}
+
+document.querySelectorAll("[data-qmode]").forEach(btn => {
+  btn.addEventListener("click", () => {
+    document.querySelectorAll("[data-qmode]").forEach(b => b.classList.remove("active"));
+    btn.classList.add("active");
+    startQuiz(btn.dataset.qmode);
+  });
+});
+startQuiz("mix");
+
+// === RYSOWANIE PRZEWODÓW T568B / T568A ===
+const WIRE_B = [
+  ["1", "biało-pom.", "repeating-linear-gradient(135deg,#fff 0 4px,#f97316 4px 8px)"],
+  ["2", "pomarańczowy", "#f97316"],
+  ["3", "biało-ziel.", "repeating-linear-gradient(135deg,#fff 0 4px,#22c55e 4px 8px)"],
+  ["4", "niebieski", "#2563eb"],
+  ["5", "biało-nieb.", "repeating-linear-gradient(135deg,#fff 0 4px,#2563eb 4px 8px)"],
+  ["6", "zielony", "#22c55e"],
+  ["7", "biało-brąz.", "repeating-linear-gradient(135deg,#fff 0 4px,#92400e 4px 8px)"],
+  ["8", "brązowy", "#92400e"]
+];
+const WIRE_A = [WIRE_B[2], WIRE_B[5], WIRE_B[0], WIRE_B[3], WIRE_B[4], WIRE_B[1], WIRE_B[6], WIRE_B[7]].map((x, idx) => [String(idx + 1), x[1], x[2]]);
+function renderWires(elId, arr) {
+  document.getElementById(elId).innerHTML = arr.map(([p, name, bg]) =>
+    `<div class="wire-row"><span class="pin-dot" style="background:${bg};"></span><span class="mono">${p}.</span><span>${name}</span></div>`
+  ).join("");
+}
+renderWires("wires-b", WIRE_B);
+renderWires("wires-a", WIRE_A);
+</script>
+<script>
+  if ("IntersectionObserver" in window && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    document.documentElement.classList.add("js");
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } });
+    }, { threshold: 0.12 });
+    document.querySelectorAll(".rv").forEach(el => io.observe(el));
+  }
+</script>
+</body>
+</html>

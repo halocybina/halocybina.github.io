@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>Koncepcja strony głównej — Studio Marketingowe (Prototyp)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Space+Grotesk:wght@400;500;600;700&family=Syne:wght@700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0B0B0D;
+    --bg-2: #121216;
+    --ink: #F4F3EE;
+    --mute: #9A9891;
+    --acid: #D4FF00;
+    --line: rgba(244,243,238,0.14);
+    --f-head: "Syne", sans-serif;
+    --f-body: "Space Grotesk", system-ui, sans-serif;
+    --f-mono: "JetBrains Mono", ui-monospace, monospace;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--f-body); line-height: 1.55; overflow-x: hidden; }
+  a { color: inherit; text-decoration: none; }
+  .proto-note {
+    background: var(--acid); color: #0B0B0D; font-family: var(--f-mono); font-size: 0.72rem; font-weight: 600;
+    text-align: center; padding: 6px 12px; letter-spacing: 0.04em; text-transform: uppercase;
+  }
+  .wrap { max-width: 1220px; margin: 0 auto; padding: 0 24px; }
+  nav {
+    display: flex; justify-content: space-between; align-items: center; gap: 16px;
+    padding: 20px 0; border-bottom: 1px solid var(--line); position: relative; z-index: 10;
+  }
+  .logo { font-family: var(--f-head); font-weight: 800; font-size: 1.25rem; letter-spacing: -0.04em; display: flex; align-items: center; gap: 8px; }
+  .logo i { width: 12px; height: 12px; background: var(--acid); display: inline-block; transform: rotate(45deg); }
+  .menu { display: flex; align-items: center; gap: 28px; font-size: 0.9rem; color: var(--mute); }
+  .menu a:hover { color: var(--acid); }
+  .nav-btn {
+    background: var(--ink); color: var(--bg); font-weight: 700; font-size: 0.85rem;
+    padding: 10px 18px; border-radius: 999px; transition: background .15s, transform .15s;
+  }
+  .nav-btn:hover { background: var(--acid); color: var(--bg); transform: scale(1.03); }
+  @media (max-width: 780px) { .menu a:not(.nav-btn) { display: none; } .wrap { padding: 0 18px; } }
+
+  /* HERO z interaktywnym Canvas */
+  .hero { position: relative; min-height: 76vh; display: flex; align-items: center; padding: 72px 0 84px; overflow: hidden; }
+  #net-canvas { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 0; }
+  .hero-in { position: relative; z-index: 2; width: 100%; display: grid; grid-template-columns: 1.35fr 0.65fr; gap: 48px; align-items: end; }
+  @media (max-width: 920px) { .hero-in { grid-template-columns: 1fr; gap: 36px; } .hero { min-height: auto; padding: 54px 0 64px; } }
+  .tag { font-family: var(--f-mono); font-size: 0.74rem; letter-spacing: 0.1em; color: var(--acid); text-transform: uppercase; display: inline-flex; align-items: center; gap: 8px; margin-bottom: 20px; }
+  .tag::before { content: ""; width: 28px; height: 1px; background: var(--acid); }
+  h1 {
+    font-family: var(--f-head); font-weight: 800; line-height: 0.94; letter-spacing: -0.04em;
+    font-size: clamp(2.15rem, 6.8vw, 6.2rem); margin: 0;
+  }
+  h1 span.out { color: transparent; -webkit-text-stroke: 1.5px var(--ink); }
+  h1 span.ac { color: var(--acid); }
+  .hero-side { border-left: 1px solid var(--line); padding-left: 26px; }
+  @media (max-width: 920px) { .hero-side { border-left: 0; padding-left: 0; border-top: 1px solid var(--line); padding-top: 22px; } }
+  .hero-side p { margin: 0 0 22px; color: #C9C7BE; font-size: 1.02rem; }
+  .cta-acid {
+    display: inline-flex; align-items: center; gap: 10px; background: var(--acid); color: #0B0B0D;
+    font-weight: 700; font-size: 0.92rem; padding: 14px 22px; border-radius: 999px; border: 0; cursor: pointer;
+    white-space: nowrap; transition: transform .15s;
+  }
+  .cta-acid:hover { transform: translateY(-2px); }
+  .hint { margin-top: 14px; font-family: var(--f-mono); font-size: 0.72rem; color: var(--mute); }
+
+  /* Marquee */
+  .marquee { border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); background: var(--bg-2); overflow: hidden; padding: 18px 0; }
+  .mq-track { display: flex; width: max-content; animation: mq 28s linear infinite; }
+  .mq-track span { font-family: var(--f-head); font-weight: 700; font-size: 1.45rem; letter-spacing: -0.02em; white-space: nowrap; text-transform: uppercase; }
+  .mq-track span b { color: var(--acid); margin: 0 28px; font-family: var(--f-mono); font-weight: 400; font-size: 1rem; vertical-align: middle; }
+  @keyframes mq { to { transform: translateX(-50%); } }
+
+  /* Sekcje */
+  section { padding: 92px 0; border-bottom: 1px solid var(--line); }
+  @media (max-width: 780px) { section { padding: 64px 0; } }
+  .sec-top { display: flex; justify-content: space-between; align-items: flex-end; gap: 24px; flex-wrap: wrap; margin-bottom: 48px; }
+  .sec-top h2 { font-family: var(--f-head); font-weight: 800; font-size: clamp(2rem, 4.4vw, 3.4rem); letter-spacing: -0.035em; line-height: 1; margin: 10px 0 0; }
+  .sec-top p { margin: 0; color: var(--mute); max-width: 400px; }
+
+  /* Interaktywne Case Studies */
+  .case-grid { display: grid; grid-template-columns: 0.85fr 1.15fr; gap: 40px; align-items: stretch; }
+  @media (max-width: 900px) { .case-grid { grid-template-columns: 1fr; } }
+  .case-tabs { display: flex; flex-direction: column; border-top: 1px solid var(--line); }
+  .c-tab {
+    background: transparent; border: 0; border-bottom: 1px solid var(--line); color: var(--ink);
+    padding: 24px 12px; text-align: left; cursor: pointer; display: grid; grid-template-columns: 42px 1fr; gap: 10px; align-items: baseline;
+    transition: padding-left .2s, background .2s;
+  }
+  .c-tab:hover { padding-left: 20px; }
+  .c-tab.active { background: var(--bg-2); padding-left: 22px; border-left: 4px solid var(--acid); }
+  .c-tab .num { font-family: var(--f-mono); font-size: 0.78rem; color: var(--acid); }
+  .c-tab strong { display: block; font-family: var(--f-head); font-size: 1.45rem; letter-spacing: -0.02em; }
+  .c-tab small { color: var(--mute); font-size: 0.88rem; }
+  .case-view {
+    background: var(--bg-2); border: 1px solid var(--line); padding: 36px; display: flex; flex-direction: column; justify-content: space-between; min-height: 360px;
+  }
+  @media (max-width: 560px) { .case-view { padding: 24px; } }
+  .cv-kicker { font-family: var(--f-mono); font-size: 0.74rem; color: var(--acid); text-transform: uppercase; letter-spacing: 0.08em; }
+  .case-view h3 { font-family: var(--f-head); font-size: clamp(1.6rem, 3vw, 2.3rem); margin: 12px 0; line-height: 1.08; letter-spacing: -0.03em; }
+  .case-view p { color: #C9C7BE; margin: 0 0 28px; max-width: 540px; }
+  .metrics { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; border-top: 1px solid var(--line); padding-top: 24px; }
+  @media (max-width: 520px) { .metrics { grid-template-columns: 1fr; gap: 14px; } }
+  .m-val { font-family: var(--f-head); font-weight: 800; font-size: clamp(1.8rem, 3.2vw, 2.6rem); color: var(--acid); line-height: 1; }
+  .m-lbl { font-family: var(--f-mono); font-size: 0.7rem; color: var(--mute); text-transform: uppercase; letter-spacing: 0.05em; margin-top: 6px; }
+
+  /* Oferta — 4 filary */
+  .services { display: grid; grid-template-columns: repeat(2, 1fr); border-top: 1px solid var(--line); border-left: 1px solid var(--line); }
+  @media (max-width: 760px) { .services { grid-template-columns: 1fr; } }
+  .srv { padding: 34px; border-right: 1px solid var(--line); border-bottom: 1px solid var(--line); transition: background .2s; }
+  .srv:hover { background: var(--bg-2); }
+  .srv .n { font-family: var(--f-mono); font-size: 0.74rem; color: var(--acid); }
+  .srv h3 { font-family: var(--f-head); font-size: 1.55rem; margin: 10px 0 8px; letter-spacing: -0.02em; }
+  .srv p { margin: 0; color: var(--mute); font-size: 0.96rem; }
+
+  /* Interaktywny symulator kampanii */
+  .sim-box { background: var(--ink); color: var(--bg); padding: 48px; display: grid; grid-template-columns: 1fr 1fr; gap: 48px; align-items: center; }
+  @media (max-width: 860px) { .sim-box { grid-template-columns: 1fr; padding: 30px 24px; gap: 28px; } }
+  .sim-box h3 { font-family: var(--f-head); font-size: clamp(1.7rem, 3vw, 2.4rem); margin: 0 0 12px; line-height: 1.05; letter-spacing: -0.03em; }
+  .sim-box p { margin: 0 0 24px; color: #4A4944; }
+  .slider-lbl { display: flex; justify-content: space-between; font-family: var(--f-mono); font-size: 0.8rem; font-weight: 600; margin-bottom: 10px; }
+  input[type=range] { -webkit-appearance: none; appearance: none; width: 100%; height: 6px; background: #0B0B0D; outline: none; border-radius: 99px; cursor: pointer; }
+  input[type=range]::-webkit-slider-thumb { -webkit-appearance: none; appearance: none; width: 24px; height: 24px; border-radius: 50%; background: var(--acid); border: 2px solid #0B0B0D; cursor: pointer; }
+  .sim-out { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .so-card { background: #0B0B0D; color: var(--ink); padding: 22px; }
+  .so-card b { display: block; font-family: var(--f-head); font-size: clamp(1.7rem, 3vw, 2.3rem); color: var(--acid); line-height: 1.05; }
+  .so-card span { font-family: var(--f-mono); font-size: 0.7rem; color: var(--mute); text-transform: uppercase; letter-spacing: 0.05em; }
+  .so-card.wide { grid-column: 1 / -1; background: var(--acid); color: #0B0B0D; }
+  .so-card.wide b, .so-card.wide span { color: #0B0B0D; }
+
+  /* Stopka / Kontakt */
+  .end { padding: 84px 0 42px; text-align: center; }
+  .end h2 { font-family: var(--f-head); font-size: clamp(2.2rem, 6vw, 4.8rem); line-height: 0.96; letter-spacing: -0.04em; margin: 0 auto 28px; max-width: 820px; }
+  footer { border-top: 1px solid var(--line); padding: 22px 0; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; font-family: var(--f-mono); font-size: 0.75rem; color: var(--mute); }
+  @media (prefers-reduced-motion: reduce) { .mq-track { animation: none; } }
+</style>
+</head>
+<body>
+<div class="proto-note">Koncepcja prototypu strony głównej (marka i liczby przykładowe) — 1 z max 5 podstron</div>
+
+<div class="wrap">
+  <nav>
+    <a href="#start" class="logo"><i></i><span>KONTUR</span></a>
+    <div class="menu">
+      <a href="#start">Start</a>
+      <a href="#oferta">Oferta</a>
+      <a href="#realizacje">Realizacje</a>
+      <a href="#symulator">O nas</a>
+      <a href="#kontakt" class="nav-btn">Kontakt</a>
+    </div>
+  </nav>
+</div>
+
+<header id="start" class="hero">
+  <canvas id="net-canvas" aria-hidden="true"></canvas>
+  <div class="wrap hero-in">
+    <div>
+      <span class="tag">Agencja kreatywna / Performance</span>
+      <h1>Kampanie,<br><span class="out">które</span> robią<br><span class="ac">hałas</span> i wynik.</h1>
+    </div>
+    <div class="hero-side">
+      <p>Łączymy odważny design z twardą analityką. Projektujemy strony, launch kampanii i komunikację, której nie da się bezwiednie przewinąć.</p>
+      <a href="#symulator" class="cta-acid">Przelicz potencjał kampanii ↓</a>
+      <div class="hint">Porusz kursorem nad tłem — węzły reagują na żywo.</div>
+    </div>
+  </div>
+</header>
+
+<div class="marquee" aria-hidden="true">
+  <div class="mq-track">
+    <span>Strategia marki <b>✦</b> Paid Social <b>✦</b> Strony z ruchem <b>✦</b> 140+ kampanii <b>✦</b> Kreacja 360° <b>✦</b> Średni ROAS 4.2x <b>✦</b></span>
+    <span>Strategia marki <b>✦</b> Paid Social <b>✦</b> Strony z ruchem <b>✦</b> 140+ kampanii <b>✦</b> Kreacja 360° <b>✦</b> Średni ROAS 4.2x <b>✦</b></span>
+  </div>
+</div>
+
+<section id="realizacje">
+  <div class="wrap">
+    <div class="sec-top">
+      <div><span class="tag" style="margin-bottom:8px;">Wybrane case studies</span><h2>Kliknij i zobacz liczby</h2></div>
+      <p>Interaktywny przełącznik zamiast nudnego PDF-a — animacja liczników bez przeładowania strony.</p>
+    </div>
+
+    <div class="case-grid">
+      <div class="case-tabs" role="tablist">
+        <button type="button" class="c-tab active" data-case="0"><span class="num">01</span><span><strong>Nordic Roasters</strong><small>Rebranding + kampania launchowa e-commerce</small></span></button>
+        <button type="button" class="c-tab" data-case="1"><span class="num">02</span><span><strong>Fala Studio</strong><small>Lejek leadowy B2B + kreacje wideo</small></span></button>
+        <button type="button" class="c-tab" data-case="2"><span class="num">03</span><span><strong>Kino Luna</strong><small>Kampania premierowa na social media</small></span></button>
+      </div>
+      <div class="case-view" id="case-view">
+        <div>
+          <span class="cv-kicker" id="cv-kicker">E-COMMERCE • 2026</span>
+          <h3 id="cv-title">Wyprzedanie limitowanej serii w 11 dni</h3>
+          <p id="cv-desc">Odważna seria krótkich formatów Pionowych + minimalistyczny landing produktowy z licznikiem partii i mocnym kontrastem typograficznym.</p>
+        </div>
+        <div class="metrics">
+          <div><div class="m-val" id="m1">4.8x</div><div class="m-lbl" id="l1">ROAS kampanii</div></div>
+          <div><div class="m-val" id="m2">+214%</div><div class="m-lbl" id="l2">Wzrost zapytań</div></div>
+          <div><div class="m-val" id="m3">1.9M</div><div class="m-lbl" id="l3">Organiczny zasięg</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="oferta">
+  <div class="wrap">
+    <div class="sec-top">
+      <div><span class="tag" style="margin-bottom:8px;">Zakres (5 podstron docelowo)</span><h2>Co robimy najlepiej</h2></div>
+      <p>Każdy kafelek prowadzi w docelowej wersji do dedykowanej podstrony oferty lub realizacji.</p>
+    </div>
+    <div class="services">
+      <div class="srv"><span class="n">/01</span><h3>Strategia i komunikacja</h3><p>Pozycjonowanie, tone of voice i architektura kampanii, które odróżniają markę od klonów w feedzie.</p></div>
+      <div class="srv"><span class="n">/02</span><h3>Kreacja i motion</h3><p>Kluczowe wizuale, karuzele, krótkie wideo i dynamiczne landingi budowane pod zatrzymanie uwagi w 1,5 s.</p></div>
+      <div class="srv"><span class="n">/03</span><h3>Performance Ads</h3><p>Meta, TikTok i Google Ads oparte o testy wariantów kreacji i twardą optymalizację kosztu leada.</p></div>
+      <div class="srv"><span class="n">/04</span><h3>Identyfikacja i WWW</h3><p>Autorskie projekty stron firmowych bez gotowych szablonów — szybkie, responsywne i łatwe do rozbudowy.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="symulator" style="border-bottom:0;">
+  <div class="wrap">
+    <div class="sim-box">
+      <div>
+        <h3>Symulator potencjału kampanii</h3>
+        <p>Przesuń suwak miesięcznego budżetu reklamowego. Taki lekki interaktywny widget świetnie podnosi czas spędzony na stronie głównej i zachęca do zostawienia kontaktu.</p>
+        <div class="slider-lbl"><span>Miesięczny budżet mediowy</span><span id="bud-val">8 000 zł</span></div>
+        <input type="range" id="bud-range" min="2000" max="40000" step="1000" value="8000" aria-label="Miesięczny budżet mediowy">
+      </div>
+      <div class="sim-out">
+        <div class="so-card"><b id="sim-reach">192 000</b><span>Szac. wyświetleń</span></div>
+        <div class="so-card"><b id="sim-clicks">3 440</b><span>Kliknięć w stronę</span></div>
+        <div class="so-card wide"><b id="sim-leads">74 – 116 zapytań</b><span>Orientacyjny potencjał miesięczny</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div id="kontakt" class="wrap end">
+  <span class="tag" style="margin-bottom:16px;">Rozpocznij projekt</span>
+  <h2>Zróbmy stronę, którą ktoś naprawdę zapamięta.</h2>
+  <a href="mailto:strazynskimaksymilian@gmail.com" class="cta-acid">Porozmawiajmy o projekcie →</a>
+</div>
+
+<div class="wrap">
+  <footer>
+    <span>Prototyp przygotowany na potrzeby oferty — Maksymilian Strażyński</span>
+    <span><a href="https://halocybina.github.io/strony/">Zobacz inne realizacje →</a></span>
+  </footer>
+</div>
+
+<script>
+// 1. Interaktywna siatka węzłów na Canvas (60 fps, reaguje na kursor / własny dryf na mobile)
+const cv = document.getElementById("net-canvas");
+const ctx = cv.getContext("2d");
+let cw = 0, ch = 0, dpr = Math.min(window.devicePixelRatio || 1, 2);
+const mouse = { x: -999, y: -999 };
+let nodes = [];
+function resize() {
+  const rect = cv.parentElement.getBoundingClientRect();
+  cw = rect.width; ch = rect.height;
+  cv.width = Math.floor(cw * dpr); cv.height = Math.floor(ch * dpr);
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  const count = Math.max(26, Math.min(62, Math.floor((cw * ch) / 17000)));
+  nodes = Array.from({ length: count }, () => ({
+    x: Math.random() * cw, y: Math.random() * ch,
+    vx: (Math.random() - 0.5) * 0.45, vy: (Math.random() - 0.5) * 0.45,
+    r: 1.5 + Math.random() * 1.8
+  }));
+}
+resize();
+window.addEventListener("resize", resize);
+const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+cv.parentElement.addEventListener("pointermove", (e) => {
+  const r = cv.getBoundingClientRect();
+  mouse.x = e.clientX - r.left; mouse.y = e.clientY - r.top;
+});
+cv.parentElement.addEventListener("pointerleave", () => { mouse.x = -999; mouse.y = -999; });
+function tick() {
+  ctx.clearRect(0, 0, cw, ch);
+  for (let i = 0; i < nodes.length; i++) {
+    const a = nodes[i];
+    if (!reduce) {
+      a.x += a.vx; a.y += a.vy;
+      if (a.x < 0 || a.x > cw) a.vx *= -1;
+      if (a.y < 0 || a.y > ch) a.vy *= -1;
+    }
+    const md = Math.hypot(a.x - mouse.x, a.y - mouse.y);
+    if (md < 180) {
+      ctx.strokeStyle = `rgba(212,255,0,${(1 - md / 180) * 0.55})`;
+      ctx.lineWidth = 1.2;
+      ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(mouse.x, mouse.y); ctx.stroke();
+    }
+    for (let j = i + 1; j < nodes.length; j++) {
+      const b = nodes[j];
+      const d = Math.hypot(a.x - b.x, a.y - b.y);
+      if (d < 130) {
+        ctx.strokeStyle = `rgba(244,243,238,${(1 - d / 130) * 0.14})`;
+        ctx.lineWidth = 1;
+        ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y); ctx.stroke();
+      }
+    }
+    ctx.fillStyle = md < 180 ? "#D4FF00" : "rgba(244,243,238,0.45)";
+    ctx.beginPath(); ctx.arc(a.x, a.y, md < 180 ? a.r + 1.2 : a.r, 0, Math.PI * 2); ctx.fill();
+  }
+  if (!reduce) requestAnimationFrame(tick);
+}
+tick();
+
+// 2. Przełącznik Case Studies z animacją liczników
+const CASES = [
+  { k: "E-COMMERCE • 2026", t: "Wyprzedanie limitowanej serii w 11 dni", d: "Odważna seria krótkich formatów pionowych + minimalistyczny landing produktowy z licznikiem partii i mocnym kontrastem typograficznym.", m: [["4.8x", "ROAS kampanii"], ["+214%", "Wzrost zapytań"], ["1.9M", "Organiczny zasięg"]] },
+  { k: "B2B / SAAS • 2026", t: "2,6× niższy koszt leada na LinkedIn i Meta", d: "Przebudowa komunikacji z technicznego żargonu na konkretne scenariusze ROI oraz dynamiczna strona główna z kalkulatorem oszczędności.", m: [["-61%", "Koszt pozyskania"], ["380+", "Kwalifik. leadów"], ["6.4%", "Konwersja LP"]] },
+  { k: "KULTURA / EVENT • 2026", t: "Komplet miejsc na 4 tygodnie przed premierą", d: "Kinetyczna typografia, odliczanie do startu i seria teaserów uruchamianych etapami w kanałach lokalnych.", m: [["100%", "Obłożenie sali"], ["920K", "Wyświetleń wideo"], ["3.9x", "CTR reklam"]] }
+];
+document.querySelectorAll(".c-tab").forEach((btn) => {
+  btn.addEventListener("click", () => {
+    document.querySelectorAll(".c-tab").forEach((b) => b.classList.remove("active"));
+    btn.classList.add("active");
+    const c = CASES[parseInt(btn.dataset.case, 10)];
+    document.getElementById("cv-kicker").textContent = c.k;
+    document.getElementById("cv-title").textContent = c.t;
+    document.getElementById("cv-desc").textContent = c.d;
+    c.m.forEach((pair, idx) => {
+      const el = document.getElementById("m" + (idx + 1));
+      el.textContent = pair[0];
+      document.getElementById("l" + (idx + 1)).textContent = pair[1];
+      el.animate([{ opacity: 0, transform: "translateY(8px)" }, { opacity: 1, transform: "none" }], { duration: 280, easing: "ease-out" });
+    });
+  });
+});
+
+// 3. Symulator potencjału kampanii
+const rng = document.getElementById("bud-range");
+function updSim() {
+  const b = parseInt(rng.value, 10);
+  const fmt = (n) => n.toLocaleString("pl-PL");
+  document.getElementById("bud-val").textContent = fmt(b) + " zł";
+  document.getElementById("sim-reach").textContent = fmt(Math.round(b * 24));
+  document.getElementById("sim-clicks").textContent = fmt(Math.round(b * 0.43));
+  const lo = Math.round(b * 0.0092), hi = Math.round(b * 0.0145);
+  document.getElementById("sim-leads").textContent = `${lo} – ${hi} zapytań`;
+}
+rng.addEventListener("input", updSim);
+updSim();
+</script>
+</body>
+</html>

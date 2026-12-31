@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Auto-Serwis Północ — Mechanika i Wulkanizacja | Poznań</title>
+<style>
+  :root {
+    --bg: #111317;
+    --surface: #1a1d24;
+    --card: #222630;
+    --border: #323846;
+    --text: #f3f4f6;
+    --muted: #9ca3af;
+    --accent: #f97316;
+    --accent-hover: #ea580c;
+  }
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0; padding: 0;
+    background: var(--bg); color: var(--text);
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, "DejaVu Sans", sans-serif;
+    line-height: 1.55;
+  }
+  a { color: inherit; text-decoration: none; }
+  .wrap { max-width: 1080px; margin: 0 auto; padding: 0 18px; }
+  nav {
+    display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center;
+    gap: 12px; padding: 16px 0; border-bottom: 1px solid var(--border);
+  }
+  .brand { display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 1.15rem; }
+  .brand-icon {
+    width: 36px; height: 36px; border-radius: 9px; background: rgba(249,115,22,0.16);
+    border: 1px solid rgba(249,115,22,0.45); display: flex; align-items: center; justify-content: center; color: var(--accent);
+  }
+  .nav-links { display: flex; flex-wrap: wrap; align-items: center; gap: 18px; font-size: 0.9rem; color: var(--muted); }
+  .nav-links a:hover { color: #fff; }
+  .btn {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: var(--accent); color: #111317; font-weight: 800; font-size: 0.95rem;
+    padding: 12px 20px; border-radius: 10px; border: none; cursor: pointer; transition: 0.15s;
+  }
+  .btn:hover { background: var(--accent-hover); color: #fff; }
+  .btn-ghost {
+    display: inline-flex; align-items: center; gap: 8px;
+    border: 1px solid var(--border); background: var(--surface); color: var(--text);
+    padding: 12px 18px; border-radius: 10px; font-weight: 600; font-size: 0.93rem;
+  }
+  .btn-ghost:hover { border-color: var(--accent); }
+  .hero {
+    padding: 58px 0 48px;
+    display: grid; grid-template-columns: 1.25fr 0.75fr; gap: 28px; align-items: center;
+  }
+  @media (max-width: 820px) { .hero { grid-template-columns: 1fr; padding-top: 38px; } }
+  .tag {
+    display: inline-block; color: #fdba74; background: rgba(249,115,22,0.12);
+    border: 1px solid rgba(249,115,22,0.35); padding: 4px 11px; border-radius: 999px;
+    font-size: 0.78rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 14px;
+  }
+  h1 { font-size: clamp(2rem, 4.5vw, 3rem); line-height: 1.1; margin: 0 0 14px; letter-spacing: -0.02em; }
+  h1 span { color: var(--accent); }
+  .hero p { color: #d1d5db; font-size: 1.02rem; margin: 0 0 24px; }
+  .hero-cta { display: flex; flex-wrap: wrap; gap: 12px; }
+  .hero-card {
+    background: var(--surface); border: 1px solid var(--border); border-top: 4px solid var(--accent);
+    border-radius: 14px; padding: 22px;
+  }
+  .hero-card h3 { margin: 0 0 12px; font-size: 1.05rem; }
+  .hours-row {
+    display: flex; justify-content: space-between; padding: 7px 0;
+    border-bottom: 1px solid rgba(255,255,255,0.06); font-size: 0.9rem;
+  }
+  .hours-row span:last-child { color: #fdba74; font-weight: 700; }
+  section { padding: 42px 0; border-top: 1px solid var(--border); }
+  .sec-head { margin-bottom: 24px; }
+  .sec-head h2 { margin: 0 0 6px; font-size: 1.7rem; }
+  .sec-head p { margin: 0; color: var(--muted); }
+  .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+  @media (max-width: 820px) { .grid-3 { grid-template-columns: 1fr; } }
+  .price-card {
+    background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 20px;
+    display: flex; flex-direction: column; justify-content: space-between;
+  }
+  .price-card h3 { margin: 0 0 6px; font-size: 1.08rem; }
+  .price-card p { margin: 0 0 12px; color: var(--muted); font-size: 0.88rem; }
+  .price { font-size: 1.3rem; font-weight: 800; color: var(--accent); }
+  .why-card {
+    background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 18px;
+  }
+  .why-card h3 { margin: 0 0 6px; font-size: 1rem; }
+  .why-card p { margin: 0; color: var(--muted); font-size: 0.88rem; }
+  .contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+  @media (max-width: 760px) { .contact-grid { grid-template-columns: 1fr; } }
+  .map-box {
+    background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 22px;
+    display: flex; flex-direction: column; justify-content: center; gap: 10px;
+  }
+  .map-visual {
+    height: 170px; border-radius: 10px; background: linear-gradient(135deg, #1f2937, #0f172a);
+    border: 1px dashed var(--border); display: flex; flex-direction: column;
+    align-items: center; justify-content: center; color: var(--muted); font-size: 0.9rem; gap: 6px;
+  }
+  footer {
+    border-top: 1px solid var(--border); padding: 22px 0; text-align: center;
+    color: var(--muted); font-size: 0.84rem;
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <nav>
+    <div class="brand">
+      <div class="brand-icon">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg>
+      </div>
+      <span>Auto-Serwis Północ</span>
+    </div>
+    <div class="nav-links">
+      <a href="#uslugi">Cennik</a>
+      <a href="#dlaczego">Dlaczego my</a>
+      <a href="#kontakt">Kontakt</a>
+      <a href="tel:+48500100200" class="btn" style="padding:8px 14px; font-size:0.86rem;">500 100 200</a>
+    </div>
+  </nav>
+
+  <header class="hero">
+    <div>
+      <span class="tag">Warsztat samochodowy • Poznań</span>
+      <h1>Uczciwy serwis auta <span>bez czekania tygodnia</span></h1>
+      <p>Szybka diagnostyka komputerowa, hamulce, zawieszenie, serwis olejowy i sezonowa wymiana opon. Zawsze podajemy cenę przed rozpoczęciem naprawy.</p>
+      <div class="hero-cta">
+        <a href="tel:+48500100200" class="btn">Zadzwoń teraz: 500 100 200</a>
+        <a href="#uslugi" class="btn-ghost">Zobacz orientacyjny cennik</a>
+      </div>
+    </div>
+    <div class="hero-card">
+      <h3>Godziny otwarcia i dojazd</h3>
+      <div class="hours-row"><span>Poniedziałek – Piątek</span><span>8:00 – 18:00</span></div>
+      <div class="hours-row"><span>Sobota</span><span>9:00 – 14:00</span></div>
+      <div class="hours-row" style="border-bottom:none;"><span>Niedziela</span><span style="color:#9ca3af;">Nieczynne</span></div>
+      <p style="margin:14px 0 0; font-size:0.88rem; color:#d1d5db;">
+        <strong>Adres:</strong> ul. Obornicka 142, 60-650 Poznań<br>
+        <strong>E-mail:</strong> kontakt@autoserwis-demo.pl
+      </p>
+    </div>
+  </header>
+
+  <section id="uslugi">
+    <div class="sec-head">
+      <h2>Popularne usługi i cennik</h2>
+      <p>Ceny brutto za robociznę. Dokładną wycenę części dostajesz telefonicznie przed naprawą.</p>
+    </div>
+    <div class="grid-3">
+      <div class="price-card">
+        <div>
+          <h3>Wymiana oleju i filtrów</h3>
+          <p>Olej silnikowy, filtr oleju, powietrza i kabinowy + kasowanie inspekcji serwisowej.</p>
+        </div>
+        <div class="price">od 160 zł</div>
+      </div>
+      <div class="price-card">
+        <div>
+          <h3>Wymiana opon (komplet 4 szt.)</h3>
+          <p>Przekładka opon lub całych kół z wyważeniem komputerowym i sprawdzeniem ciśnienia.</p>
+        </div>
+        <div class="price">od 120 zł</div>
+      </div>
+      <div class="price-card">
+        <div>
+          <h3>Serwis hamulców (oś)</h3>
+          <p>Wymiana klocków i tarcz hamulcowych, czyszczenie prowadnic, kontrola płynu DOT4.</p>
+        </div>
+        <div class="price">od 220 zł</div>
+      </div>
+      <div class="price-card">
+        <div>
+          <h3>Diagnostyka komputerowa</h3>
+          <p>Odczyt i analiza błędów OBD2, parametry pracy na żywo, wydruk raportu dla klienta.</p>
+        </div>
+        <div class="price">100 zł</div>
+      </div>
+      <div class="price-card">
+        <div>
+          <h3>Klimatyzacja — pełny serwis</h3>
+          <p>Próba szczelności, odgrzybianie ozonem, uzupełnienie czynnika R134a lub R1234yf.</p>
+        </div>
+        <div class="price">od 190 zł</div>
+      </div>
+      <div class="price-card">
+        <div>
+          <h3>Przegląd przed zakupem</h3>
+          <p>Sprawdzenie zawieszenia na podnośniku, wycieków, grubości lakieru i historii błędów.</p>
+        </div>
+        <div class="price">250 zł</div>
+      </div>
+    </div>
+  </section>
+
+  <section id="dlaczego">
+    <div class="sec-head">
+      <h2>Dlaczego kierowcy wracają do nas</h2>
+    </div>
+    <div class="grid-3">
+      <div class="why-card">
+        <h3>1. Cena przed naprawą</h3>
+        <p>Zero niespodzianek przy odbiorze. Dzwonimy z dokładnym kosztorysem i czekamy na Twoją zgodę.</p>
+      </div>
+      <div class="why-card">
+        <h3>2. Krótkie terminy</h3>
+        <p>Drobne usterki, opony i wymiany oleju robimy zwykle w ciągu 24–48 godzin od telefonu.</p>
+      </div>
+      <div class="why-card">
+        <h3>3. Gwarancja i dokumentacja</h3>
+        <p>Każda wymiana rozrządu, zawieszenia i hamulców ma pisemne potwierdzenie i gwarancję.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="kontakt">
+    <div class="sec-head">
+      <h2>Kontakt i lokalizacja</h2>
+      <p>Zadzwoń lub napisz — doradzimy i umówimy wygodny termin.</p>
+    </div>
+    <div class="contact-grid">
+      <div class="map-box">
+        <div style="font-size:1.15rem; font-weight:800;">Auto-Serwis Północ</div>
+        <div><strong>Adres:</strong> ul. Obornicka 142, 60-650 Poznań</div>
+        <div><strong>Telefon:</strong> <a href="tel:+48500100200" style="color:var(--accent); font-weight:700;">500 100 200</a></div>
+        <div><strong>E-mail:</strong> <a href="mailto:kontakt@autoserwis-demo.pl" style="color:var(--accent);">kontakt@autoserwis-demo.pl</a></div>
+        <div style="margin-top:8px;">
+          <a href="tel:+48500100200" class="btn">Umów wizytę telefonicznie</a>
+        </div>
+      </div>
+      <div class="map-box">
+        <div class="map-visual">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+          <strong>ul. Obornicka 142, 60-650 Poznań</strong>
+          <span>Parking dla klientów bezpośrednio przed warsztatem</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    © <span id="yr">2027</span> Auto-Serwis Północ • Poznań • Podgląd realizacyjny strony wizytówki (demo).
+  </footer>
+</div>
+<script>
+  document.getElementById("yr").textContent = new Date().getFullYear();
+</script>
+</body>
+</html>
